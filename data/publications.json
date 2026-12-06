@@ -628,7 +628,8 @@
       "publisher": "Turkuvaz Kitap",
       "city": "İstanbul",
       "year": 2026,
-      "url": "https://www.turkuvazkitap.com.tr/"
+      "url": "https://www.turkuvazkitap.com.tr/",
+      "role": "Translator"
     }
   ]
 }

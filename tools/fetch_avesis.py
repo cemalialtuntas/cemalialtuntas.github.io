@@ -46,6 +46,10 @@ TITLE_FIXES = {
     "4a79371f-d94e-42b1-8a28-0d644c8cad9d": "Estimation performance of soil moisture with GPS-IR method",
     "ea9d84de-4d94-49c6-9575-7598e7d52b1f": "A Research on 3D Modeling Facilities based on Instant-NeRF",
 }
+# The owner's role where it is not authorship, keyed by the Avesis publication id.
+ROLES = {
+    "4cdad46f-dec2-45ee-96e9-689d41567c69": "Translator",  # Arap Freud
+}
 # Entries recorded twice on Avesis.
 SKIP = {"186cbdec-afdb-4f8c-a961-311f18de1b14"}
 
@@ -169,8 +173,11 @@ def main():
             if not m:
                 print(f"  could not parse: {text}", file=sys.stderr)
                 continue
-            books.append(dict(title=title, authors=authors, publisher=m.group(1), city=m.group(2),
-                              year=int(m.group(3)), url=url))
+            book = dict(title=title, authors=authors, publisher=m.group(1), city=m.group(2),
+                        year=int(m.group(3)), url=url)
+            if pid in ROLES:
+                book["role"] = ROLES[pid]
+            books.append(book)
 
     complete_initials(journals + conferences + books)
     data = {

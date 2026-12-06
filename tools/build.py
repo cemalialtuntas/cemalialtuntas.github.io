@@ -109,11 +109,12 @@ def figure_rinex(counts):
 
 # ---------------------------------------------------------------- publications
 
-def authors_html(authors):
+def authors_html(authors, role=None):
     parts = []
+    suffix = " (trans.)" if role == "Translator" else ""
     for name in authors:
         if OWN_NAME.match(name.strip()):
-            parts.append(f"<b>{esc(name)}</b>")
+            parts.append(f"<b>{esc(name)}</b>{suffix}")
         else:
             parts.append(esc(name))
     return ", ".join(parts)
@@ -122,6 +123,8 @@ def authors_html(authors):
 def side_html(pub):
     """Right-hand column: publication type for conference papers, plus the link."""
     bits = []
+    if pub.get("role") == "Translator":
+        bits.append("<span>translation</span>")
     if pub.get("type"):
         bits.append(f"<span>{esc(pub['type'].lower())}</span>")
     url = pub.get("url")
@@ -161,7 +164,7 @@ def publication_rows(data):
             lines.append(
                 f'<li class="pub" data-type="{key}">'
                 f'<div class="pub-main"><h3>{title}</h3>'
-                f'<p class="pub-authors">{authors_html(pub.get("authors", []))}</p>'
+                f'<p class="pub-authors">{authors_html(pub.get("authors", []), pub.get("role"))}</p>'
                 f'<p class="pub-venue">{esc(venue_long(pub))}</p></div>'
                 f'<span class="pub-side mono">{side_html(pub)}</span></li>')
     return "\n          ".join(lines)
