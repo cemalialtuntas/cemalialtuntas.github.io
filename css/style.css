@@ -270,7 +270,7 @@ button { font: inherit; }
 .more-link { margin-top: 2rem; }
 
 /* ---------- Publications ---------- */
-.pub-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.pub-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
 .pub-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .pub-tab {
     background: var(--surface);
@@ -300,9 +300,6 @@ button { font: inherit; }
 }
 .pub-search input:focus { outline: none; border-color: var(--accent); }
 
-.pub-filter { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.92rem; cursor: pointer; margin-bottom: 1.5rem; }
-.pub-filter input { accent-color: var(--accent); width: 16px; height: 16px; }
-.pub-filter[hidden] { display: none; }
 
 .pub-year { font-size: 1.1rem; color: var(--accent); margin: 2rem 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
 .pub-year:first-child { margin-top: 0; }
@@ -324,7 +321,6 @@ button { font: inherit; }
 .pub-venue em { font-style: italic; }
 .pub-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
 .badge { font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(79, 163, 224, 0.3); }
-.badge.sci { background: rgba(72, 187, 120, 0.12); color: #68d391; border-color: rgba(72, 187, 120, 0.35); }
 .badge.link { background: transparent; color: var(--text-muted); border-color: var(--border); }
 .badge.link:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 

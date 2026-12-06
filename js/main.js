@@ -93,8 +93,7 @@ const OWN_NAME = /^alt[uü]nta[sş]\s+c\.?$/i;
 const pubState = {
     data: null,
     type: 'journal_articles',
-    query: '',
-    sciOnly: false
+    query: ''
 };
 
 async function initPublications() {
@@ -139,24 +138,13 @@ async function initPublications() {
         }, 150);
     });
 
-    document.getElementById('sci-filter').addEventListener('change', (e) => {
-        pubState.sciOnly = e.target.checked;
-        renderPublications();
-    });
-
     renderPublications();
 }
 
 function renderPublications() {
     const list = document.getElementById('publication-list');
-    const filterWrap = document.getElementById('sci-filter-wrap');
-    filterWrap.hidden = pubState.type !== 'journal_articles';
-
     let items = (pubState.data[pubState.type] || []).slice();
 
-    if (pubState.type === 'journal_articles' && pubState.sciOnly) {
-        items = items.filter(p => (p.indexes || []).includes('SCI-Expanded'));
-    }
     if (pubState.query) {
         items = items.filter(p => searchText(p).includes(pubState.query));
     }
@@ -225,11 +213,6 @@ function createPublicationElement(pub) {
     item.appendChild(venue);
 
     const badges = el('div', 'pub-badges');
-    (pub.indexes || []).forEach(index => {
-        const badge = el('span', 'badge' + (index === 'SCI-Expanded' ? ' sci' : ''));
-        badge.textContent = index;
-        badges.appendChild(badge);
-    });
     if (pub.type) {
         const badge = el('span', 'badge');
         badge.textContent = pub.type;
