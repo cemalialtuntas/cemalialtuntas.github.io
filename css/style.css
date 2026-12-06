@@ -237,6 +237,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .foot a:hover { color: var(--teal); }
 
 /* ---------- responsive ---------- */
+/* collaborate */
+.sec-intro { color: var(--text-2); font-size: 1.05rem; margin-bottom: 20px; max-width: 62ch; }
+.now li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.now h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.now p { color: var(--muted); font-size: .92rem; max-width: 70ch; }
+.now .now-log { margin-top: 8px; font-size: .8rem; line-height: 1.55; color: var(--text-2); }
+.now-log span { color: var(--teal); margin-right: 4px; }
+.st { font-size: .74rem; padding-top: 3px; }
+.st::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: currentColor; }
+.st-active { color: var(--teal); }
+.st-active::before { box-shadow: 0 0 0 3px rgba(127, 209, 199, .15); }
+.st-explore { color: var(--amber); }
+.st-next { color: var(--coral); }
+.st-next::before { background: none; border: 1px solid currentColor; }
+.collab { margin-top: 32px; padding: 24px 28px; border: 1px solid var(--line-2); border-left: 2px solid var(--teal); background: var(--bg-2); }
+.collab p { color: var(--text-2); max-width: 68ch; }
+.collab-cta { margin-top: 14px; font-size: 1rem; }
+.collab-cta a { color: var(--teal); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.collab-cta a:hover { border-color: var(--teal); }
+.collab .collab-note { margin-top: 10px; font-size: .78rem; color: var(--dim); }
+
 @media (max-width: 1100px) {
   .hero { grid-template-columns: 1fr; min-height: 0; gap: 40px; padding-top: 56px; }
   .hero-figs { max-width: 680px; }
@@ -272,7 +293,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .grid4 .cell:first-child { border-top: 0; }
   .pub { grid-template-columns: 1fr; gap: 6px; }
   .pub-side { justify-content: flex-start; }
-  .log li, .log-wide li { grid-template-columns: 1fr; gap: 2px; }
+  .log li, .log-wide li, .now li { grid-template-columns: 1fr; gap: 2px; }
+  .collab { padding: 20px; }
   .rinex { font-size: .64rem; padding: 10px 6px; line-height: 1.9; }
   .rx-row { grid-template-columns: 1.2fr 1fr .9fr; gap: 6px; }
   .rx-row span:nth-child(3) { font-size: .58rem; }
