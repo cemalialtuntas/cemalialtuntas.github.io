@@ -242,6 +242,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .now li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
 .now h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
 .now p { color: var(--muted); font-size: .92rem; max-width: 70ch; }
+.now .now-log { margin-top: 8px; font-size: .8rem; line-height: 1.55; color: var(--text-2); }
+.now-log span { color: var(--teal); margin-right: 4px; }
 .st { font-size: .74rem; padding-top: 3px; }
 .st::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: currentColor; }
 .st-active { color: var(--teal); }
