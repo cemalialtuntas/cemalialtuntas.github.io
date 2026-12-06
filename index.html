@@ -3,280 +3,371 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cemali Altuntas - Researcher & Geomatics Engineer</title>
+    <title>Dr. Cemali Altuntaş - GNSS-IR Researcher | Yildiz Technical University</title>
+    <meta name="description" content="Dr. Cemali Altuntaş is a researcher at the Department of Geomatic Engineering, Yildiz Technical University, working on GNSS Interferometric Reflectometry (GNSS-IR) for sea level, snow depth and soil moisture monitoring.">
+    <meta name="author" content="Cemali Altuntaş">
+    <link rel="canonical" href="https://cemalialtuntas.github.io/">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Dr. Cemali Altuntaş - GNSS-IR Researcher">
+    <meta property="og:description" content="Research on GNSS Interferometric Reflectometry for environmental monitoring: sea level, snow depth and soil moisture.">
+    <meta property="og:url" content="https://cemalialtuntas.github.io/">
+    <meta property="og:image" content="https://cemalialtuntas.github.io/assets/profile.png">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Cemali Altuntaş",
+        "honorificPrefix": "Dr.",
+        "jobTitle": "Research Assistant",
+        "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Yildiz Technical University",
+            "department": "Department of Geomatic Engineering"
+        },
+        "alumniOf": "Yildiz Technical University",
+        "url": "https://cemalialtuntas.github.io/",
+        "image": "https://cemalialtuntas.github.io/assets/profile.png",
+        "knowsAbout": ["GNSS Interferometric Reflectometry", "GNSS-IR", "Sea level monitoring", "Snow depth retrieval", "GNSS"],
+        "sameAs": [
+            "https://scholar.google.com.tr/citations?user=v8QuuYEAAAAJ",
+            "https://www.researchgate.net/profile/Cemali_Altuntas",
+            "https://github.com/cemalialtuntas",
+            "https://www.linkedin.com/in/cemali-altunta%C5%9F-a69904142/",
+            "https://avesis.yildiz.edu.tr/cemali"
+        ]
+    }
+    </script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-brand">Cemali Altuntas</div>
-        <button class="nav-toggle">
-            <i class="fas fa-bars"></i>
-        </button>
-        <ul class="nav-menu">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#research">Research</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#tools">Tools</a></li>
-            <li><a href="#blog">Blog</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <main>
-        <section id="home" class="section">
-            <div class="container">
-                <div class="image-slider">
-                    <div class="slider-container">
-                        <div class="slide fade">
-                            <img src="assets/images/home/slide1.jpg" alt="Research Image 1">
-                        </div>
-                        <div class="slide fade">
-                            <img src="assets/images/home/slide2.jpg" alt="Research Image 2">
-                        </div>
-                        <div class="slide fade">
-                            <img src="assets/images/home/slide3.jpg" alt="Research Image 3">
-                        </div>
-                        
-                        <!-- Navigation arrows -->
-                        <a class="prev" onclick="changeSlide(-1)">❮</a>
-                        <a class="next" onclick="changeSlide(1)">❯</a>
-                        
-                        <!-- Dots/circles -->
-                        <div class="dots">
-                            <span class="dot" onclick="currentSlide(1)"></span>
-                            <span class="dot" onclick="currentSlide(2)"></span>
-                            <span class="dot" onclick="currentSlide(3)"></span>
-                        </div>
-                    </div>
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="nav-brand">Cemali Altuntaş</a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- HOME -->
+        <section id="home" class="hero">
+            <div class="hero-slider" aria-hidden="true">
+                <div class="slide active" style="background-image: url('assets/images/home/slide1.jpg')"></div>
+                <div class="slide" style="background-image: url('assets/images/home/slide2.jpg')"></div>
+                <div class="slide" style="background-image: url('assets/images/home/slide3.jpg')"></div>
+            </div>
+            <button class="slider-arrow prev" aria-label="Previous image">&#10094;</button>
+            <button class="slider-arrow next" aria-label="Next image">&#10095;</button>
+
+            <div class="container hero-content">
+                <p class="hero-kicker">Research Assistant &middot; Geomatic Engineering</p>
+                <h1>Dr. Cemali Altuntaş</h1>
+                <div class="title-divider"></div>
+                <p class="hero-subtitle">GNSS Interferometric Reflectometry (GNSS-IR) &amp; Environmental Monitoring</p>
+                <p class="hero-institution">Department of Geomatic Engineering, Yildiz Technical University, Istanbul</p>
+                <p class="hero-text">I develop methods and open-source software that turn GNSS signal reflections into measurements of sea level, snow depth and soil moisture.</p>
+                <div class="hero-buttons">
+                    <a href="#publications" class="btn btn-primary">Publications</a>
+                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
                 </div>
-                <div class="home-content">
-                    <h1>Cemali Altuntas</h1>
-                    <div class="title-divider"></div>
-                    <p class="subtitle">Research Assistant & GNSS-IR Specialist</p>
-                    <p class="institution">Department of Geomatic Engineering</p>
-                    <p class="institution">Yildiz Technical University</p>
-                    <div class="research-focus">
-                        <p>Specializing in GNSS Interferometric Reflectometry (GNSS-IR) and environmental monitoring, with a focus on developing innovative solutions for sea level studies and snow depth measurements.</p>
-                    </div>
-                    <div class="home-buttons">
-                        <a href="#about" class="home-btn">About Me</a>
-                        <a href="#research" class="home-btn">Research</a>
-                    </div>
-                </div>
+            </div>
+
+            <div class="slider-dots" role="group" aria-label="Choose image">
+                <button class="dot active" aria-label="Image 1"></button>
+                <button class="dot" aria-label="Image 2"></button>
+                <button class="dot" aria-label="Image 3"></button>
             </div>
         </section>
 
+        <!-- STATS -->
+        <section class="stats-band" aria-label="Research metrics">
+            <div class="container stats-grid">
+                <div class="stat"><span class="stat-value" id="stat-journal">22</span><span class="stat-label">Journal articles</span></div>
+                <div class="stat"><span class="stat-value" id="stat-conference">20</span><span class="stat-label">Conference papers</span></div>
+                <div class="stat"><span class="stat-value">467</span><span class="stat-label">Citations (Google Scholar)</span></div>
+                <div class="stat"><span class="stat-value">8</span><span class="stat-label">h-index (Google Scholar)</span></div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
         <section id="about" class="section">
             <div class="container">
-                <h2>About Me</h2>
-                <div class="about-content">
-                    <div class="profile-image">
-                        <img src="assets/profile.png" alt="Cemali Altuntas">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-grid">
+                    <div class="profile-card">
+                        <img src="assets/profile.png" alt="Portrait of Cemali Altuntaş" width="403" height="403">
+                        <div class="profile-meta">
+                            <p class="profile-name">Dr. Cemali Altuntaş</p>
+                            <p>Research Assistant</p>
+                            <p>Yildiz Technical University</p>
+                        </div>
                     </div>
                     <div class="bio">
-                        <p>I am a researcher specializing in GNSS Interferometric Reflectometry (GNSS-IR) and sea level studies. Since 2018, I have been serving as a Research Assistant in the Department of Geomatic Engineering at Yildiz Technical University. Currently, I am a visiting researcher at the National Oceanography Centre Liverpool, UK, where I focus on improving GNSS-IR sea level retrievals. My expertise includes developing software tools in MATLAB and Python for data analysis, and I integrate AI models in my research to enhance GNSS-IR techniques and their applications in environmental monitoring.</p>
-                        
-                        <div class="expertise-areas">
-                            <h3>Core Competencies:</h3>
-                            <ul>
-                                <li>GNSS Data Processing & Analysis</li>
-                                <li>Software Development (MATLAB, Python)</li>
-                                <li>AI Model Development</li>
-                                <li>Environmental Monitoring</li>
-                                <li>Sea Level Studies</li>
-                            </ul>
-                        </div>
+                        <p>I am a Research Assistant (Dr.) in the Department of Geomatic Engineering at Yildiz Technical University (YTU), Istanbul, where I have worked since 2018. I received my PhD from YTU in January 2026 with a dissertation on the accuracy of reflecting-surface parameters estimated with GNSS Interferometric Reflectometry.</p>
+                        <p>From February to November 2025, I was a visiting researcher at the National Oceanography Centre (NOC) in Liverpool, UK, supported by the TÜBİTAK 2214-A fellowship, where I worked on improving GNSS-IR sea level retrievals.</p>
+                        <p>My research centres on GNSS-IR: GNSS signal processing, estimating environmental parameters such as sea level, snow depth and soil moisture, and reflection-based observation techniques. I build open-source tools in MATLAB and Python and use machine learning to make GNSS-IR retrievals more robust.</p>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">Research Interests</h3>
+                <div class="card-grid">
+                    <div class="card interest">
+                        <i class="fas fa-satellite" aria-hidden="true"></i>
+                        <h4>GNSS Interferometric Reflectometry</h4>
+                        <p>Using signal-to-noise ratio (SNR) data from geodetic receivers and smartphones to measure the reflecting surface around a GNSS antenna.</p>
+                    </div>
+                    <div class="card interest">
+                        <i class="fas fa-water" aria-hidden="true"></i>
+                        <h4>Sea Level &amp; Coastal Monitoring</h4>
+                        <p>GNSS-IR sea level retrievals, tidal analysis, and datum alignment with tide gauges along the coasts of Türkiye.</p>
+                    </div>
+                    <div class="card interest">
+                        <i class="fas fa-snowflake" aria-hidden="true"></i>
+                        <h4>Snow Depth &amp; Soil Moisture</h4>
+                        <p>Retrieving seasonal snow depth and soil moisture, with robust outlier detection and terrain-aware processing.</p>
+                    </div>
+                    <div class="card interest">
+                        <i class="fas fa-code" aria-hidden="true"></i>
+                        <h4>Scientific Software</h4>
+                        <p>Open-source MATLAB and Python tools for GNSS data processing, such as GIRAS and PPPH-UAV.</p>
+                    </div>
+                    <div class="card interest">
+                        <i class="fas fa-brain" aria-hidden="true"></i>
+                        <h4>Machine Learning</h4>
+                        <p>Machine-learning models for GNSS-IR retrievals and for geospatial applications such as smoke and fire detection.</p>
+                    </div>
+                    <div class="card interest">
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+                        <h4>GNSS Positioning &amp; UAV</h4>
+                        <p>Precise Point Positioning (PPP) and the accuracy of UAV photogrammetry products based on multi-GNSS solutions.</p>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div>
+                        <h3 class="subsection-title">Education</h3>
+                        <ol class="timeline">
+                            <li>
+                                <span class="timeline-date">2021 &ndash; 2026</span>
+                                <h4>PhD, Geomatic Engineering</h4>
+                                <p class="timeline-place">Yildiz Technical University</p>
+                                <p class="timeline-note">Dissertation: <em>Investigating Accuracy of Estimations for Reflected Surface Characteristics with GNSS Interferometric Reflectometry Method</em></p>
+                            </li>
+                            <li>
+                                <span class="timeline-date">2018 &ndash; 2021</span>
+                                <h4>MSc, Geomatic Engineering</h4>
+                                <p class="timeline-place">Yildiz Technical University (transferred from Hacettepe University in 2019)</p>
+                                <p class="timeline-note">Thesis: <em>Investigation of the Global Navigation Satellite Systems Reflectometry Method Using Signal-to-Noise Ratio Data</em></p>
+                            </li>
+                            <li>
+                                <span class="timeline-date">2013 &ndash; 2017</span>
+                                <h4>BSc, Geomatic Engineering</h4>
+                                <p class="timeline-place">Yildiz Technical University</p>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 class="subsection-title">Experience</h3>
+                        <ol class="timeline">
+                            <li>
+                                <span class="timeline-date">2026 &ndash; Present</span>
+                                <h4>Research Assistant (Dr.)</h4>
+                                <p class="timeline-place">Department of Geomatic Engineering, Yildiz Technical University</p>
+                            </li>
+                            <li>
+                                <span class="timeline-date">Feb 2025 &ndash; Nov 2025</span>
+                                <h4>Visiting Researcher</h4>
+                                <p class="timeline-place">National Oceanography Centre, Liverpool, UK</p>
+                                <p class="timeline-note">TÜBİTAK 2214-A International Research Fellowship</p>
+                            </li>
+                            <li>
+                                <span class="timeline-date">2018 &ndash; 2026</span>
+                                <h4>Research Assistant</h4>
+                                <p class="timeline-place">Department of Geomatic Engineering, Yildiz Technical University</p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div>
+                        <h3 class="subsection-title">Awards &amp; Fellowships</h3>
+                        <ul class="plain-list">
+                            <li><span class="list-date">2025</span> <span>TUJK Encouragement Award, Turkish National Commission of Geodesy (TUJK)</span></li>
+                            <li><span class="list-date">2025</span> <span>TÜBİTAK 2214-A International Research Fellowship</span></li>
+                            <li><span class="list-date">2017</span> <span>First Prize, Undergraduate Poster Competition, 16th Turkish Mapping Scientific and Technical Congress, Chamber of Survey and Cadastre Engineers (HKMO)</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="subsection-title">Professional Service</h3>
+                        <ul class="plain-list">
+                            <li><span class="list-date">2020 &ndash;</span> <span>Technical Editor, <em>Journal of Geodesy and Geoinformation</em> (Jeodezi ve Jeoinformasyon Dergisi)</span></li>
+                            <li><span class="list-date">2024 &ndash;</span> <span>Member, International Association of Geodesy (IAG)</span></li>
+                            <li><span class="list-date">Reviewer</span> <span>Advances in Space Research, Journal of Geodesy, GPS Solutions, IEEE Transactions on Geoscience and Remote Sensing, IEEE JSTARS, International Journal of Remote Sensing, International Journal of Applied Earth Observation and Geoinformation, Measurement, Acta Geodaetica et Geophysica, Scientific Reports and others</span></li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="research" class="section">
+        <!-- PROJECTS & SOFTWARE -->
+        <section id="projects" class="section section-alt">
             <div class="container">
-                <h2>Research Interests</h2>
-                <div class="research-grid">
-                    <div class="research-item">
-                        <i class="fas fa-satellite"></i>
-                        <h3>GNSS Interferometric Reflectometry</h3>
-                        <p>Specializing in GNSS-IR techniques for environmental monitoring and sea level measurements, with a focus on improving retrieval methods.</p>
-                    </div>
-                    <div class="research-item">
-                        <i class="fas fa-code"></i>
-                        <h3>Scientific Software Development</h3>
-                        <p>Development of specialized tools and algorithms for GNSS data processing using MATLAB and Python, focusing on efficiency and automation.</p>
-                    </div>
-                    <div class="research-item">
-                        <i class="fas fa-map-marked-alt"></i>
-                        <h3>GNSS-PPP</h3>
-                        <p>Research on Precise Point Positioning techniques, focusing on accuracy improvements and real-time applications.</p>
-                    </div>
-                    <div class="research-item">
-                        <i class="fas fa-brain"></i>
-                        <h3>Data Analysis & AI Applications</h3>
-                        <p>Integration of machine learning and AI techniques in GNSS data processing and environmental monitoring applications.</p>
-                    </div>
+                <h2 class="section-title">Projects &amp; Software</h2>
+
+                <h3 class="subsection-title">Open-Source Software</h3>
+                <div class="card-grid software-grid">
+                    <article class="card software">
+                        <div class="card-head">
+                            <i class="fas fa-wave-square" aria-hidden="true"></i>
+                            <h4>GIRAS</h4>
+                        </div>
+                        <p>GNSS-IR Analysis Software: an open-source MATLAB tool that processes multi-constellation GNSS SNR data and estimates SNR metrics for snow depth retrieval, reflector height estimation and soil moisture monitoring.</p>
+                        <div class="card-links">
+                            <a href="https://github.com/cemalialtuntas/GIRAS-GPS-Solutions" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Code &amp; sample data</a>
+                            <a href="https://doi.org/10.1007/s10291-021-01201-3" target="_blank" rel="noopener"><i class="fas fa-book" aria-hidden="true"></i> GPS Solutions (2022)</a>
+                        </div>
+                    </article>
+                    <article class="card software">
+                        <div class="card-head">
+                            <i class="fas fa-helicopter" aria-hidden="true"></i>
+                            <h4>PPPH-UAV</h4>
+                        </div>
+                        <p>Open-source software, developed with colleagues, that processes raw GNSS data recorded on unmanned aerial vehicles to generate photogrammetric products.</p>
+                        <div class="card-links">
+                            <a href="https://doi.org/10.1007/s10291-026-02051-7" target="_blank" rel="noopener"><i class="fas fa-book" aria-hidden="true"></i> GPS Solutions (2026)</a>
+                        </div>
+                    </article>
+                    <article class="card software">
+                        <div class="card-head">
+                            <i class="fas fa-globe" aria-hidden="true"></i>
+                            <h4>OpenGNSSTools</h4>
+                        </div>
+                        <p>Lightweight browser apps for people working with GNSS data:</p>
+                        <ul class="tool-list">
+                            <li><strong>GNSSCalendar</strong>: Julian day, GPS week and other GNSS time information for any date.</li>
+                            <li><strong>SatTrackView</strong>: real-time positions of GPS, GLONASS, Galileo and BeiDou satellites on a world map.</li>
+                        </ul>
+                        <div class="card-links">
+                            <a href="https://opengnsstools.github.io" target="_blank" rel="noopener"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Website</a>
+                            <a href="https://github.com/OpenGNSSTools" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                        </div>
+                    </article>
                 </div>
+
+                <h3 class="subsection-title">Funded Research Projects</h3>
+                <ul class="project-list">
+                    <li>
+                        <span class="project-years">2023 &ndash; 2024</span>
+                        <div>
+                            <h4>3D Modelling with Crowdsourced Social Media Data for Cultural Heritage Inventory</h4>
+                            <p>YTU Scientific Research Projects (BAP) &middot; PI: N. Tunalıoğlu Öcalan</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="project-years">2022 &ndash; 2024</span>
+                        <div>
+                            <h4>Investigating the Accuracy of UAV Photogrammetry Products Using Multi-GNSS PPP Solutions</h4>
+                            <p>TÜBİTAK 1001 &middot; PI: T. Türk</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="project-years">2021 &ndash; 2023</span>
+                        <div>
+                            <h4>Monitoring Sea Level Change along the Coasts of Türkiye with SNR-Based GNSS-IR and Accuracy Assessment</h4>
+                            <p>Supported by a public institution &middot; PI: N. Tunalıoğlu</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="project-years">2021 &ndash; 2022</span>
+                        <div>
+                            <h4>Estimating SNR Metrics with Android Smartphones Equipped with Dual-Frequency Multi-GNSS Chips</h4>
+                            <p>TÜBİTAK 1002 &middot; PI: N. Tunalıoğlu</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="project-years">2021 &ndash; 2022</span>
+                        <div>
+                            <h4>Monitoring Seasonal Snow Depth Changes with GNSS-IR and Accuracy Analysis</h4>
+                            <p>YTU Scientific Research Projects (BAP) &middot; PI: N. Tunalıoğlu Öcalan</p>
+                        </div>
+                    </li>
+                </ul>
+                <p class="more-link"><a href="https://github.com/cemalialtuntas" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> More on GitHub</a></p>
             </div>
         </section>
 
-        <section id="projects" class="section">
-            <div class="container">
-                <h2>Projects</h2>
-                <div class="projects-content">
-                    <div class="main-project">
-                        <h3><i class="fas fa-globe"></i> OpenGNSSTools</h3>
-                        <p class="project-description">A platform dedicated to creating simple and practical web applications tailored for individuals working with GNSS data. Built with HTML, CSS, and JavaScript, our tools are designed to be lightweight, user-friendly, and accessible to everyone.</p>
-                        
-                        <div class="project-tools">
-                            <div class="tool-item">
-                                <h4><i class="fas fa-calendar"></i> GNSSCalendar</h4>
-                                <p>A user-friendly calendar tool that provides detailed GNSS time information, including Julian Day Numbers, GPS Week Numbers, and more, for any selected date.</p>
-                            </div>
-                            <div class="tool-item">
-                                <h4><i class="fas fa-satellite"></i> SatTrackView</h4>
-                                <p>An interactive web-based visualization tool for tracking GNSS satellites in real-time, displaying positions of GPS, GLONASS, Galileo, and BeiDou satellites on a world map.</p>
-                            </div>
-                        </div>
-
-                        <div class="project-links">
-                            <a href="https://github.com/OpenGNSSTools" class="btn" target="_blank">
-                                <i class="fab fa-github"></i> View Organization
-                            </a>
-                            <a href="http://opengnsstools.github.io" class="btn" target="_blank">
-                                <i class="fas fa-external-link-alt"></i> Visit Website
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="other-projects">
-                        <h3>More Projects</h3>
-                        <p>Explore my other research projects and contributions on GitHub:</p>
-                        <div class="project-links">
-                            <a href="https://github.com/cemalialtuntas" class="btn" target="_blank">
-                                <i class="fab fa-github"></i> View GitHub Profile
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+        <!-- PUBLICATIONS -->
         <section id="publications" class="section">
             <div class="container">
-                <h2>Publications</h2>
-                <div class="publications-content">
-                    <!-- SCI/SSCI/AHCI Publications -->
-                    <div class="publication-category">
-                        <h3><i class="fas fa-journal-whills"></i> SCI/SSCI/AHCI Indexed Journal Papers</h3>
-                        <div id="sci-publications" class="publication-list">
-                            <p class="loading">Loading publications...</p>
-                        </div>
+                <h2 class="section-title">Publications</h2>
+                <div class="pub-toolbar">
+                    <div class="pub-tabs" role="tablist" aria-label="Publication type">
+                        <button class="pub-tab active" role="tab" aria-selected="true" data-type="journal_articles">Journal Articles <span class="count"></span></button>
+                        <button class="pub-tab" role="tab" aria-selected="false" data-type="conference_papers">Conference Papers <span class="count"></span></button>
+                        <button class="pub-tab" role="tab" aria-selected="false" data-type="books">Books <span class="count"></span></button>
                     </div>
-
-                    <!-- Other Journal Papers -->
-                    <div class="publication-category">
-                        <h3><i class="fas fa-newspaper"></i> Other Journal Papers</h3>
-                        <div id="other-publications" class="publication-list">
-                            <p class="loading">Loading publications...</p>
-                        </div>
-                    </div>
-
-                    <!-- Conference Papers -->
-                    <div class="publication-category">
-                        <h3><i class="fas fa-chalkboard-teacher"></i> Conference Papers</h3>
-                        <div id="conference-publications" class="publication-list">
-                            <p class="loading">Loading publications...</p>
-                        </div>
+                    <div class="pub-search">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="search" id="pub-search" placeholder="Search title, author, venue" aria-label="Search publications">
                     </div>
                 </div>
+                <label class="pub-filter" id="sci-filter-wrap">
+                    <input type="checkbox" id="sci-filter"> Only SCI-Expanded
+                </label>
+                <div id="publication-list" class="publication-list" aria-live="polite">
+                    <p class="loading">Loading publications...</p>
+                </div>
+                <p class="pub-source">Source: <a href="https://avesis.yildiz.edu.tr/cemali/yayinlar" target="_blank" rel="noopener">YTU Avesis</a>. See also <a href="https://scholar.google.com.tr/citations?user=v8QuuYEAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
             </div>
         </section>
 
-        <section id="tools" class="section">
+        <!-- CONTACT -->
+        <section id="contact" class="section section-alt">
             <div class="container">
-                <h2>Tools & Resources</h2>
-                <div class="tools-grid">
-                    <div class="tool-card">
-                        <i class="fas fa-code"></i>
-                        <h3>GIRAS</h3>
-                        <p>GIRAS (GNSS-IR Analysis Software) is an open-source MATLAB-based software for GNSS-IR analysis. It can process multi-constellation GNSS signal data and estimate the SNR metrics for applications such as snow depth retrieval, effective reflector height estimation, and soil moisture monitoring.</p>
-                        <div class="tool-links">
-                            <a href="https://github.com/cemalialtuntas/GIRAS-GPS-Solutions" class="tool-link" target="_blank">
-                                <i class="fas fa-download"></i> Download Software & Sample Data
-                            </a>
-                            <a href="https://doi.org/10.1007/s10291-021-01201-3" class="tool-link" target="_blank">
-                                <i class="fas fa-book"></i> Read Publication
-                            </a>
-                        </div>
+                <h2 class="section-title">Contact</h2>
+                <div class="contact-grid">
+                    <div class="card contact-card">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <h4>Email</h4>
+                        <p><a href="mailto:cemali@yildiz.edu.tr">cemali@yildiz.edu.tr</a></p>
+                        <p><a href="mailto:cemalialtuntas@gmail.com">cemalialtuntas@gmail.com</a></p>
                     </div>
-                    <!-- Add more tool cards as needed -->
-                </div>
-            </div>
-        </section>
-
-        <section id="blog" class="section">
-            <div class="container">
-                <h2>Blog</h2>
-                <div class="blog-grid">
-                    <article class="blog-post">
-                        <h3>Latest Developments in GNSS-IR</h3>
-                        <p class="post-meta">Posted on January 15, 2024</p>
-                        <p class="post-excerpt">Exploring recent advances in GNSS Interferometric Reflectometry...</p>
-                        <a href="#" class="read-more">Read More</a>
-                    </article>
-                    <!-- Add more blog posts as needed -->
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section">
-            <div class="container">
-                <h2>Contact</h2>
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <h3>Get in Touch</h3>
-                        
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <div class="contact-details">
-                                <p>Academic Email: <a href="mailto:cemali@yildiz.edu.tr">cemali@yildiz.edu.tr</a></p>
-                                <p>Personal Email: <a href="mailto:cemalialtuntas@gmail.com">cemalialtuntas@gmail.com</a></p>
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div class="contact-details">
-                                <p class="permanent-address">
-                                    <strong>Permanent Address:</strong><br>
-                                    Department of Geomatic Engineering<br>
-                                    Yildiz Technical University<br>
-                                    Istanbul, Turkey
-                                </p>
-                                <p class="visiting-address">
-                                    <strong>Visiting Address (Feb 2025 - Nov 2025):</strong><br>
-                                    National Oceanography Centre<br>
-                                    Liverpool, UK
-                                </p>
-                            </div>
-                        </div>
-
+                    <div class="card contact-card">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <h4>Office</h4>
+                        <p>Department of Geomatic Engineering<br>
+                        Faculty of Civil Engineering, Block A, Room Z-065<br>
+                        Yildiz Technical University, Davutpaşa Campus<br>
+                        Istanbul, Türkiye</p>
+                    </div>
+                    <div class="card contact-card">
+                        <i class="fas fa-link" aria-hidden="true"></i>
+                        <h4>Profiles</h4>
                         <div class="social-links">
-                            <a href="https://www.linkedin.com/in/cemali-altunta%C5%9F-a69904142/" target="_blank" title="LinkedIn">
-                                <i class="fab fa-linkedin"></i>
-                            </a>
-                            <a href="https://github.com/cemalialtuntas" target="_blank" title="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="https://www.researchgate.net/profile/Cemali_Altuntas" target="_blank" title="ResearchGate">
-                                <i class="fab fa-researchgate"></i>
-                            </a>
-                            <a href="https://scholar.google.com.tr/citations?user=v8QuuYEAAAAJ" target="_blank" title="Google Scholar">
-                                <i class="fas fa-graduation-cap"></i>
-                            </a>
+                            <a href="https://scholar.google.com.tr/citations?user=v8QuuYEAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                            <a href="https://www.researchgate.net/profile/Cemali_Altuntas" target="_blank" rel="noopener" title="ResearchGate" aria-label="ResearchGate"><i class="fab fa-researchgate"></i></a>
+                            <a href="https://github.com/cemalialtuntas" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://www.linkedin.com/in/cemali-altunta%C5%9F-a69904142/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://avesis.yildiz.edu.tr/cemali" target="_blank" rel="noopener" title="YTU Avesis" aria-label="YTU Avesis"><i class="fas fa-university"></i></a>
                         </div>
                     </div>
                 </div>
@@ -284,13 +375,13 @@
         </section>
     </main>
 
-    <footer>
+    <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 Cemali Altuntas. All rights reserved.</p>
+            <p>&copy; <span id="year">2026</span> Cemali Altuntaş</p>
         </div>
     </footer>
 
-    <button id="back-to-top" title="Back to Top">↑</button>
+    <button id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
     <script src="js/main.js"></script>
 </body>
-</html> 
+</html>
