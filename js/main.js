@@ -1,8 +1,6 @@
 (() => {
   'use strict';
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   /* ---------- hero: figures and lead text rotate together ---------- */
   function initCarousel() {
     const root = document.querySelector('[data-carousel]');
@@ -39,7 +37,7 @@
 
     const schedule = () => {
       clearTimeout(timer);
-      if (reduceMotion || paused) return;
+      if (paused) return;
       timer = setTimeout(() => { show(current + 1); schedule(); }, duration);
     };
 
@@ -50,13 +48,9 @@
       root.classList.toggle('is-paused', value);
       if (value) clearTimeout(timer); else schedule();
     };
-    root.addEventListener('mouseenter', () => setPaused(true));
-    root.addEventListener('mouseleave', () => setPaused(false));
-    root.addEventListener('focusin', () => setPaused(true));
-    root.addEventListener('focusout', () => setPaused(false));
+    // Rotation keeps running on hover; it only rests while the tab is in the background.
     document.addEventListener('visibilitychange', () => setPaused(document.hidden));
 
-    if (reduceMotion) root.classList.add('is-static');
     show(0);
     schedule();
   }

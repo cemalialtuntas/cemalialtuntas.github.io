@@ -1,6 +1,6 @@
 # cemalialtuntas.github.io
 
-Personal academic website of Dr. Cemali Altuntas, served by GitHub Pages from the `main` branch.
+Personal academic website of Cemali Altuntas, PhD, served by GitHub Pages from the `main` branch.
 
 The site is plain HTML, CSS and JavaScript with no external requests: no web fonts, no icon CDN, no frameworks.
 

@@ -149,7 +149,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .fig-tab i::after { content: ''; position: absolute; inset: 0; background: var(--teal); transform: scaleX(0); transform-origin: left; }
 .fig-tab.is-active i::after { animation: progress var(--slide-ms) linear both; }
 .hero-figs.is-paused .fig-tab.is-active i::after { animation-play-state: paused; }
-.hero-figs.is-static .fig-tab.is-active i::after { animation: none; transform: scaleX(1); }
 @keyframes progress { to { transform: scaleX(1); } }
 
 /* ---------- sections ---------- */
@@ -280,7 +279,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .fig figcaption { flex-direction: column; gap: 2px; }
 }
 
+/* Reduced motion: figures still rotate, but with a plain cross-fade
+   instead of sliding, drawing and typing. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fig, .fig.is-leaving, .lead { transform: none !important; }
+  .fig .draw, .fig.is-drawing .draw, .fig.is-drawing .rx-row { animation: none !important; }
+  .fig-tab.is-active i::after { animation: none; transform: scaleX(1); }
 }
