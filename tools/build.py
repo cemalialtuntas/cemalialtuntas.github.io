@@ -7,6 +7,7 @@ edited by hand. Run after changing data/publications.json:
 
     python3 tools/build.py
 """
+import hashlib
 import html
 import json
 import math
@@ -91,7 +92,7 @@ def figure_periodogram():
 def figure_rinex(counts):
     rows = [
         ("2.11", "OBSERVATION DATA", "RINEX VERSION / TYPE"),
-        ("Dr. Cemali Altuntas", "", "MARKER NAME"),
+        ("Cemali Altuntas, PhD", "", "MARKER NAME"),
         ("Research Assistant", "Yildiz Technical Univ.", "OBSERVER / AGENCY"),
         ("PhD 2026", "YTU Geomatic Eng.", "REC # / TYPE / VERS"),
         ("Brain v1, coffee-cooled", "", "ANT # / TYPE"),
@@ -206,6 +207,11 @@ def main():
     text = replace_block(text, "fig-periodogram", figure_periodogram())
     text = replace_block(text, "pub-tabs", publication_tabs(counts))
     text = replace_block(text, "publications", publication_rows(data))
+    # Cache busting: GitHub Pages caches assets for 10 minutes, so a new
+    # index.html could otherwise run against an old main.js or style.css.
+    for asset in ("css/style.css", "js/main.js"):
+        digest = hashlib.sha1((ROOT / asset).read_bytes()).hexdigest()[:8]
+        text = re.sub(rf'{re.escape(asset)}(\?v=[0-9a-f]+)?"', f'{asset}?v={digest}"', text)
     for key, value in counts.items():
         text = re.sub(rf'(<span data-count="{key}">)\d+(</span>)', rf"\g<1>{value}\2", text)
     INDEX.write_text(text, encoding="utf-8")
