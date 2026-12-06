@@ -1,290 +1,698 @@
 {
-  "sci_ssci_ahci_publications": [
+  "source": "https://avesis.yildiz.edu.tr/cemali/yayinlar",
+  "last_updated": "2026-12-06",
+  "journal_articles": [
+    {
+      "title": "Improving GNSS-IR sea level retrievals using WinLSP with damping-aware height-rate correction and normalized IRLS",
+      "authors": [
+        "Altuntaş C.",
+        "Williams S. D. P.",
+        "Tunalioglu N."
+      ],
+      "journal": "GPS Solutions",
+      "volume": "30",
+      "issue": "3",
+      "pages": "1-11",
+      "year": 2026,
+      "indexes": [
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1007/s10291-026-02078-w"
+    },
+    {
+      "title": "PPPH-UAV: an open-source software to process raw GNSS data obtained from unmanned aerial vehicles for generating photogrammetric products",
+      "authors": [
+        "Bahadur B.",
+        "Altuntaş C.",
+        "Demirel Y.",
+        "Öcalan T.",
+        "Türk T."
+      ],
+      "journal": "GPS Solutions",
+      "volume": "30",
+      "issue": "2",
+      "pages": "1-10",
+      "year": 2026,
+      "indexes": [
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1007/s10291-026-02051-7"
+    },
+    {
+      "title": "Reconstruction of Historical Buildings Using Social Media Data: A Case Study from the World Cultural Heritage List",
+      "authors": [
+        "Tunalıoğlu Öcalan N.",
+        "Erdoğan B.",
+        "Öcalan T.",
+        "Arıcan D.",
+        "Altuntaş C.",
+        "Arda T.",
+        "Doğan A. H.",
+        "Arıkan E. Z."
+      ],
+      "journal": "International Journal of Engineering and Geosciences",
+      "volume": "11",
+      "issue": "1",
+      "pages": "21-39",
+      "year": 2026,
+      "indexes": [
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.26833/ijeg.1635501"
+    },
+    {
+      "title": "Mitigating Non-Target Reflections in GNSS-IR Using a Low-Cost Directional Antenna",
+      "authors": [
+        "Durdağ U. M.",
+        "KASAR Ö.",
+        "Altuntaş C.",
+        "Umutlu H.",
+        "Williams S."
+      ],
+      "journal": "IEEE Access",
+      "volume": "14",
+      "issue": null,
+      "pages": "157421-157434",
+      "year": 2026,
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1109/access.2026.3742223"
+    },
+    {
+      "title": "Investigation of the effect of GCP number and distribution on photogrammetric product accuracy in UAV photogrammetry",
+      "authors": [
+        "Türk T.",
+        "Bahadur B.",
+        "Demirel Y.",
+        "Altuntaş C.",
+        "Öcalan T."
+      ],
+      "journal": "Jeodezi ve Jeoinformasyon Dergisi",
+      "volume": "12",
+      "issue": "1",
+      "pages": "77-88",
+      "year": 2025,
+      "indexes": [
+        "TRDizin"
+      ],
+      "url": "https://doi.org/10.9733/jgg.2025r0006.e"
+    },
+    {
+      "title": "Assessment of GNSS-IR performance using multi-GNSS and multi-frequency SNR data from smartphones",
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "journal": "Jeodezi ve Jeoinformasyon Dergisi",
+      "volume": "12",
+      "issue": "1",
+      "pages": "1-19",
+      "year": 2025,
+      "indexes": [
+        "TRDizin"
+      ],
+      "url": "https://doi.org/10.9733/jgg.2025r0001.e"
+    },
     {
       "title": "Datum Alignment Between GNSS-IR Sea Level Estimations and Tide Gauges in Türkiye: A Vertical Local Tie Approach",
-      "authors": ["Altuntaş C.", "Tunalıoğlu Öcalan N.", "Öcalan T."],
-      "journal": "MARINE GEODESY AN INTERNATIONAL JOURNAL OF OCEAN SURVEYS, MAPPING AND SENSING",
-      "volume": 48,
-      "issue": 1,
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu Öcalan N.",
+        "Öcalan T."
+      ],
+      "journal": "Marine Geodesy",
+      "volume": "48",
+      "issue": "1",
       "pages": "2-20",
       "year": 2025,
-      "index": "SCI-Expanded"
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1080/01490419.2024.2402008"
     },
     {
       "title": "Source Geometry and Rupture Characteristics of the 20 February 2023 Mw 6.4 Hatay (Türkiye) Earthquake at Southwest Edge of the East Anatolian Fault",
-      "authors": ["Yolsal Çevikbilen S.", "Taymaz T.", "Irmak T. S.", "Erman C.", "Kahraman M.", "Özkan B."],
-      "journal": "GEOCHEMISTRY, GEOPHYSICS, GEOSYSTEMS",
-      "volume": 25,
-      "issue": 10,
+      "authors": [
+        "Yolsal Çevikbilen S.",
+        "Taymaz T.",
+        "Irmak T. S.",
+        "Erman C.",
+        "Kahraman M.",
+        "Özkan B.",
+        "Eken T.",
+        "Öcalan T.",
+        "Doğan A. H.",
+        "Altuntaş C."
+      ],
+      "journal": "Geochemistry, Geophysics, Geosystems",
+      "volume": "25",
+      "issue": "10",
       "pages": "1-29",
       "year": 2024,
-      "index": "SCI-Expanded"
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1029/2023gc011353"
     },
     {
       "title": "Implementing robust outlier detection to enhance estimation accuracy of GNSS-IR based seasonal snow depth retrievals",
-      "authors": ["Altuntaş C.", "Erdoğan B.", "Tunalıoğlu N."],
-      "journal": "INTERNATIONAL JOURNAL OF REMOTE SENSING",
-      "volume": 45,
-      "issue": 11,
+      "authors": [
+        "Altuntaş C.",
+        "Erdoğan B.",
+        "Tunalıoğlu N."
+      ],
+      "journal": "International Journal of Remote Sensing",
+      "volume": "45",
+      "issue": "11",
       "pages": "3648-3663",
       "year": 2024,
-      "index": "SCI-Expanded"
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1080/01431161.2024.2349265"
     },
     {
       "title": "A systematic approach for identifying optimal azimuth and elevation angle masks in GNSS-IR: validation through a sea level experiment",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "journal": "GPS SOLUTIONS",
-      "volume": 27,
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "journal": "GPS Solutions",
+      "volume": "27",
+      "issue": null,
       "pages": "1-13",
       "year": 2023,
-      "index": "SCI-Expanded"
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1007/s10291-023-01535-0"
     },
     {
       "title": "Enhancing snow depth estimations through iterative satellite elevation range selection in GNSS-IR to account for terrain variation",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "journal": "IEEE TRANSACTIONS ON GEOSCIENCE AND REMOTE SENSING",
-      "volume": 61,
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "journal": "IEEE Transactions on Geoscience and Remote Sensing",
+      "volume": "61",
+      "issue": null,
       "pages": "1-9",
       "year": 2023,
-      "index": "SCI-Expanded"
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1109/tgrs.2023.3312925"
     },
     {
-      "title": "Machine learning-based snow depth retrieval using GNSS signal-to-noise ratio data",
-      "authors": ["Altuntaş C.", "İban M. C.", "Şentürk E.", "Durdağ U. M.", "Tunalıoğlu N."],
-      "journal": "GPS SOLUTIONS",
-      "volume": 26,
-      "pages": "1-12",
-      "year": 2022,
-      "index": "SCI-Expanded"
-    },
-    {
-      "title": "An experimental test for detecting effective reflector height with GPS SNR data",
-      "authors": ["Tunalıoğlu N.", "Altuntaş C."],
-      "journal": "EARTH SCIENCES RESEARCH JOURNAL",
-      "volume": 26,
-      "issue": 1,
-      "pages": "13-22",
-      "year": 2022,
-      "index": "SCI-Expanded"
-    },
-    {
-      "title": "GIRAS: an open-source MATLAB-based software for GNSS-IR analysis",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "journal": "GPS SOLUTIONS",
-      "volume": 26,
-      "issue": 1,
-      "pages": "1-8",
-      "year": 2022,
-      "index": "SCI-Expanded"
-    },
-    {
-      "title": "Feasibility of retrieving effective reflector height using GNSS-IR from a single-frequency android smartphone SNR data",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "journal": "Digital Signal Processing",
-      "pages": "1-10",
-      "year": 2021,
-      "index": "SCI-Expanded"
-    }
-  ],
-  "other_journal_publications": [
-    {
-      "title": "Assessment of GNSS-IR performance using multi-GNSS and multi-frequency SNR data from smartphones",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "journal": "Jeodezi ve jeoinformasyon dergisi (Online)",
-      "volume": 12,
-      "issue": 1,
-      "pages": "1-19",
-      "year": 2025,
-      "index_type": "Peer-Reviewed Journal",
-      "metrics": ["Sustainable Development"]
-    },
-    {
-      "title": "Statistical Analysis of Covid-19 Outbreak with Benford's Law",
-      "authors": ["Doğan A. H.", "Altuntaş C.", "Gül C.", "Tunalıoğlu N.", "Erdoğan B."],
+      "title": "Statistical Analysis of Covid-19 Outbreak with Benford’s Law",
+      "authors": [
+        "Doğan A. H.",
+        "Altuntaş C.",
+        "Gül C.",
+        "Tunalıoğlu N.",
+        "Erdoğan B."
+      ],
       "journal": "Yönetim ve Ekonomi Araştırmaları Dergisi",
-      "volume": 21,
-      "issue": 2,
+      "volume": "21",
+      "issue": "2",
       "pages": "120-133",
       "year": 2023,
-      "index_type": "Peer-Reviewed Journal",
-      "metrics": ["Sustainable Development"]
+      "indexes": [
+        "TRDizin"
+      ],
+      "url": "https://doi.org/10.11611/yead.1078847"
     },
     {
       "title": "Rapid Characterization of the February 2023 Kahramanmaraş, Türkiye, Earthquake Sequence",
-      "authors": ["Goldberg D. E.", "Taymaz T.", "Reitman N. G.", "Hatem A. E.", "Yolsal Çevikbilen S.", "Barnhart W. D.", "et al."],
+      "authors": [
+        "Goldberg D. E.",
+        "Taymaz T.",
+        "Reitman N. G.",
+        "Hatem A. E.",
+        "Yolsal Çevikbilen S.",
+        "Barnhart W. D.",
+        "Irmak T. S.",
+        "Wald D. J.",
+        "Öcalan T.",
+        "Yeck W. L.",
+        "et al."
+      ],
       "journal": "The Seismic Record",
-      "volume": 3,
-      "issue": 2,
+      "volume": "3",
+      "issue": "2",
       "pages": "156-167",
       "year": 2023,
-      "index_type": "Peer-Reviewed Journal",
-      "metrics": ["PlumX Metrics"]
+      "indexes": [
+        "Peer-reviewed"
+      ],
+      "url": "https://doi.org/10.1785/0320230009"
     },
     {
       "title": "Sub- and super-shear ruptures during the 2023 Mw 7.8 and Mw 7.6 earthquake doublet in SE Türkiye",
-      "authors": ["Melgar D.", "Taymaz T.", "Ganas A.", "Crowell B.", "Öcalan T.", "Kahraman M.", "et al."],
+      "authors": [
+        "Melgar D.",
+        "Taymaz T.",
+        "Ganas A.",
+        "Crowell B.",
+        "Öcalan T.",
+        "Kahraman M.",
+        "Tsironi V.",
+        "Yolsal Çevikbilen S.",
+        "Valkaniotis S.",
+        "Irmak T. S.",
+        "et al."
+      ],
       "journal": "Seismica",
-      "volume": 2,
-      "issue": 3,
+      "volume": "2",
+      "issue": "3",
       "pages": "1-10",
       "year": 2023,
-      "index_type": "Peer-Reviewed Journal",
-      "metrics": ["PlumX Metrics"]
+      "indexes": [
+        "Peer-reviewed"
+      ],
+      "url": "https://doi.org/10.26443/seismica.v2i3.387"
     },
     {
       "title": "An investigation on the use of GNSS-IR method for determining sea level changes and its accuracy analysis",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "journal": "GEOMATIK",
-      "volume": 7,
-      "issue": 3,
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "journal": "Geomatik",
+      "volume": "7",
+      "issue": "3",
       "pages": "187-196",
       "year": 2022,
-      "index_type": "ESCI",
-      "metrics": ["Sustainable Development", "PlumX Metrics"]
+      "indexes": [
+        "ESCI",
+        "TRDizin"
+      ],
+      "url": "https://doi.org/10.29128/geomatik.946594"
     },
     {
       "title": "Yalın Bir Sanat Eleştirisi: Yapı(t)söküm",
-      "authors": ["Altuntaş C."],
+      "authors": [
+        "Altuntaş C."
+      ],
       "journal": "Telakki Sosyal Bilimler Dergisi",
-      "volume": 1,
-      "issue": 1,
+      "volume": "1",
+      "issue": "1",
       "pages": "61-62",
       "year": 2022,
-      "index_type": "Peer-Reviewed Journal"
+      "indexes": [
+        "Peer-reviewed"
+      ],
+      "url": "https://dergipark.org.tr/tr/pub/telakkisbd/issue/76064/1259101"
+    },
+    {
+      "title": "Machine learning-based snow depth retrieval using GNSS signal-to-noise ratio data",
+      "authors": [
+        "Altuntaş C.",
+        "İban M. C.",
+        "Şentürk E.",
+        "Durdağ U. M.",
+        "Tunalıoğlu N."
+      ],
+      "journal": "GPS Solutions",
+      "volume": "26",
+      "issue": null,
+      "pages": "1-12",
+      "year": 2022,
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1007/s10291-022-01307-2"
+    },
+    {
+      "title": "An experimental test for detecting effective reflector height with GPS SNR data",
+      "authors": [
+        "Tunalıoğlu N.",
+        "Altuntaş C."
+      ],
+      "journal": "Earth Sciences Research Journal",
+      "volume": "26",
+      "issue": "1",
+      "pages": "13-22",
+      "year": 2022,
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.15446/esrj.v26n1.87003"
     },
     {
       "title": "Retrieving the SNR metrics with different antenna configurations for GNSS-IR",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
       "journal": "Turkish Journal of Engineering",
-      "volume": 6,
-      "issue": 1,
+      "volume": "6",
+      "issue": "1",
       "pages": "87-94",
       "year": 2022,
-      "index_type": "Peer-Reviewed Journal",
-      "metrics": ["PlumX Metrics"]
+      "indexes": [
+        "Scopus",
+        "TRDizin"
+      ],
+      "url": "https://doi.org/10.31127/tuje.870620"
     },
     {
-      "title": "ESTIMATION PERFORMANCE OF SOIL MOISTURE WITH GPS-IR METHOD",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
+      "title": "GIRAS: an open-source MATLAB-based software for GNSS-IR analysis",
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "journal": "GPS Solutions",
+      "volume": "26",
+      "issue": "1",
+      "pages": "1-8",
+      "year": 2022,
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1007/s10291-021-01201-3"
+    },
+    {
+      "title": "Feasibility of retrieving effective reflector height using GNSS-IR from a single-frequency android smartphone SNR data",
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "journal": "Digital Signal Processing",
+      "volume": null,
+      "issue": null,
+      "pages": "1-10",
+      "year": 2021,
+      "indexes": [
+        "SCI-Expanded",
+        "Scopus"
+      ],
+      "url": "https://doi.org/10.1016/j.dsp.2021.103011"
+    },
+    {
+      "title": "Estimation performance of soil moisture with GPS-IR method",
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
       "journal": "Sigma Journal of Engineering and Natural Sciences",
-      "volume": 38,
-      "issue": 4,
+      "volume": "38",
+      "issue": "4",
       "pages": "2217-2230",
       "year": 2020,
-      "index_type": "ESCI"
+      "indexes": [
+        "ESCI"
+      ],
+      "url": "https://eds.yildiz.edu.tr/AjaxTool/GetArticleByPublishedArticleId?PublishedArticleId=5274"
     }
   ],
-  "conference_publications": [
+  "conference_papers": [
     {
-      "title": "Investigating the potential of fire and smoke detection in video footage using YOLOv11 for early warning purposes",
-      "authors": ["Altuntaş C.", "Arıcan D.", "Yılmaz O."],
-      "conference": "XXIII. Türkiye Ulusal Jeodezi Komisyonu (TUJK) Sempozyumu 2024",
-      "location": "Çanakkale, Turkey",
-      "date": "6-09 November 2024",
-      "pages": "1-2"
+      "title": "Correcting the dynamic surface effect in near-real-time GNSS-IR sea level estimation using a tidal model from past retrievals",
+      "authors": [
+        "Altuntaş C."
+      ],
+      "event": "XXIV. Türkiye Ulusal Jeodezi Komisyonu (TUJK) Sempozyumu 2026, Ankara, Turkey, 4 - 06 November 2026",
+      "pages": "1-2",
+      "year": 2026,
+      "type": "Abstract",
+      "url": ""
+    },
+    {
+      "title": "Investigating the Frequency Estimation Bias of the Lomb-Scargle Periodogram for Linearly Frequency-Modulated Signals Through Simulation",
+      "authors": [
+        "Altuntaş C."
+      ],
+      "event": "VII. International Applied Statistics Congress (UYIK-2026), İstanbul, Turkey, 11 - 13 May 2026",
+      "pages": "1",
+      "year": 2026,
+      "type": "Abstract",
+      "url": "https://www.uyik.org/tr/kongre-kitaplari"
+    },
+    {
+      "title": "Hierarchical and Mediation Analysis of Expected Goals and Pressing Intensity Across Top European Football Leagues",
+      "authors": [
+        "Altuntaş C."
+      ],
+      "event": "VII. International Applied Statistics Congress (UYIK-2026), İstanbul, Turkey, 11 - 13 May 2026",
+      "pages": "1",
+      "year": 2026,
+      "type": "Abstract",
+      "url": "https://www.uyik.org/tr/kongre-kitaplari"
+    },
+    {
+      "title": "The contribution of the GNSS-IR method to geodetic networks for sustainable development",
+      "authors": [
+        "Altuntaş C.",
+        "Williams S.",
+        "Tunalıoğlu N."
+      ],
+      "event": "XXIV. Türkiye Ulusal Jeodezi Komisyonu (TUJK) Sempozyumu 2025, İzmir, Turkey, 5 - 08 November 2025",
+      "pages": "1-2",
+      "year": 2025,
+      "type": "Abstract",
+      "url": ""
+    },
+    {
+      "title": "Improving near real-time GNSS-IR sea level retrievals with robust outlier detection",
+      "authors": [
+        "Altuntaş C.",
+        "Erdoğan B.",
+        "Tunalıoğlu N.",
+        "Williams S."
+      ],
+      "event": "EGU General Assembly 2025, Vienna, Austria, 27 April - 02 May 2025",
+      "pages": "1",
+      "year": 2025,
+      "type": "Abstract",
+      "url": "https://doi.org/10.5194/egusphere-egu25-3157"
     },
     {
       "title": "Estimation of long-period, diurnal, and semidiurnal tidal constituents using GNSS-IR",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "conference": "XXIII. Türkiye Ulusal Jeodezi Komisyonu (TUJK) Sempozyumu 2024",
-      "location": "Çanakkale, Turkey",
-      "date": "6-09 November 2024",
-      "pages": "1-2"
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "event": "XXIII. Türkiye Ulusal Jeodezi Komisyonu (TUJK) Sempozyumu 2024, Çanakkale, Turkey, 6 - 09 November 2024",
+      "pages": "1-2",
+      "year": 2024,
+      "type": "Abstract",
+      "url": ""
+    },
+    {
+      "title": "Investigating the potential of fire and smoke detection in video footage using YOLOv11 for early warning purposes",
+      "authors": [
+        "Altuntaş C.",
+        "Arıcan D.",
+        "Yılmaz O."
+      ],
+      "event": "XXIII. Türkiye Ulusal Jeodezi Komisyonu (TUJK) Sempozyumu 2024, Çanakkale, Turkey, 6 - 09 November 2024",
+      "pages": "1-2",
+      "year": 2024,
+      "type": "Abstract",
+      "url": ""
     },
     {
       "title": "Investigation of the accuracy of the products obtained by unmanned aerial vehicle (UAV) photogrammetry using multi-GNSS PPP solutions",
-      "authors": ["Türk T.", "Bahadur B.", "Öcalan T.", "Demirel Y.", "Altuntaş C."],
-      "conference": "IX. Uzaktan Algılama ve Coğrafi Bilgi Sistemleri Sempozyumu",
-      "location": "Aksaray, Turkey",
-      "date": "17-19 October 2024",
-      "pages": "1-4"
+      "authors": [
+        "Türk T.",
+        "Bahadur B.",
+        "Öcalan T.",
+        "Demirel Y.",
+        "Altuntaş C."
+      ],
+      "event": "IX. Uzaktan Algılama ve Coğrafi Bilgi Sistemleri Sempozyumu, Aksaray, Turkey, 17 - 19 October 2024",
+      "pages": "1-4",
+      "year": 2024,
+      "type": "Full Paper",
+      "url": ""
     },
     {
-      "title": "Determination of sea level changes based on GNSS-IR on Türkiye coastlines",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N.", "Öcalan T.", "Keskin İ. H.", "Özel Ö.", "Sezen E.", "et al."],
-      "conference": "Türkiye Ulusal Jeodezi Komisyonu (TUJK) XXII. Sempozyumu 2023",
-      "location": "Trabzon, Turkey",
-      "date": "29 November - 01 December 2023",
-      "pages": "1-2"
+      "title": "A different approach from traditional methods for direct georeferencing in Unmanned Aerial Vehicle (UAV) photogrammetry",
+      "authors": [
+        "Türk T.",
+        "Bahadur B.",
+        "Öcalan T.",
+        "Demirel Y.",
+        "Altuntaş C."
+      ],
+      "event": "4th International National Science, Engineering and Material Technologies Conference, Kırklareli, Turkey, 12 - 14 September 2024",
+      "pages": "42",
+      "year": 2024,
+      "type": "Abstract",
+      "url": ""
     },
     {
       "title": "Assessment of the accuracy of point clouds obtained with a smartphone LiDAR sensor",
-      "authors": ["Altuntaş C.", "Arıcan D.", "Yılmaz O."],
-      "conference": "Türkiye Ulusal Jeodezi Komisyonu (TUJK) XXII. Sempozyumu 2023",
-      "location": "Trabzon, Turkey",
-      "date": "29 November - 01 December 2023",
-      "pages": "1-2"
+      "authors": [
+        "Altuntaş C.",
+        "Arıcan D.",
+        "Yılmaz O."
+      ],
+      "event": "Türkiye Ulusal Jeodezi Komisyonu (TUJK) XXII. Sempozyumu 2023, Trabzon, Turkey, 29 November - 01 December 2023",
+      "pages": "1-2",
+      "year": 2023,
+      "type": "Abstract",
+      "url": ""
+    },
+    {
+      "title": "Determination of sea level changes based on GNSS-IR on Türkiye coastlines",
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N.",
+        "Öcalan T.",
+        "Keskin İ. H.",
+        "Özel Ö.",
+        "Sezen E.",
+        "Kurt A. İ."
+      ],
+      "event": "Türkiye Ulusal Jeodezi Komisyonu (TUJK) XXII. Sempozyumu 2023, Trabzon, Turkey, 29 November - 01 December 2023",
+      "pages": "1-2",
+      "year": 2023,
+      "type": "Abstract",
+      "url": ""
     },
     {
       "title": "Analysis of GNSS-IR-based sea level estimations using epoch-based and daily average approaches",
-      "authors": ["Altuntaş C.", "Tunalıoğlu Öcalan N."],
-      "conference": "19. Türkiye Harita Bilimsel ve Teknik Kurultayı",
-      "location": "Ankara, Turkey",
-      "date": "4-06 October 2023",
-      "pages": "1-2"
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu Öcalan N."
+      ],
+      "event": "19. Türkiye Harita Bilimsel ve Teknik Kurultayı, Ankara, Turkey, 4 - 06 October 2023",
+      "pages": "1-2",
+      "year": 2023,
+      "type": "Abstract",
+      "url": ""
     },
     {
       "title": "3D Modelling of Historical Buildings via Social Media Data",
-      "authors": ["Arıcan D.", "Tunalıoğlu N.", "Doğan A. H.", "Altuntaş C.", "Erdoğan B."],
-      "conference": "Türkiye Ulusal Fotogrametri ve Uzaktan Algılama Birliği (TUFUAB) XII. Teknik Sempozyumu",
-      "location": "Sivas, Turkey",
-      "date": "24-26 May 2023",
-      "pages": "1"
+      "authors": [
+        "Arıcan D.",
+        "Tunalıoğlu N.",
+        "Doğan A. H.",
+        "Altuntaş C.",
+        "Erdoğan B."
+      ],
+      "event": "Türkiye Ulusal Fotogrametri ve Uzaktan Algılama Birliği (TUFUAB) XII. Teknik Sempozyumu, Sivas, Turkey, 24 - 26 May 2023",
+      "pages": "1",
+      "year": 2023,
+      "type": "Abstract",
+      "url": ""
     },
     {
       "title": "A Research on 3D Modeling Facilities based on Instant-NeRF",
-      "authors": ["Polat A.", "Tunalıoğlu N.", "Altuntaş C.", "Doğan A. H.", "Öcalan T."],
-      "conference": "Türkiye Ulusal Fotogrametri ve Uzaktan Algılama Birliği (TUFUAB) XII. Teknik Sempozyumu",
-      "location": "Sivas, Turkey",
-      "date": "24-26 May 2023",
-      "pages": "1"
+      "authors": [
+        "Polat A.",
+        "Tunalıoğlu Öcalan N.",
+        "Altuntaş C.",
+        "Doğan A. H.",
+        "Öcalan T."
+      ],
+      "event": "Türkiye Ulusal Fotogrametri ve Uzaktan Algılama Birliği (TUFUAB) XII. Teknik Sempozyumu, Sivas, Turkey, 24 - 26 May 2023",
+      "pages": "1",
+      "year": 2023,
+      "type": "Abstract",
+      "url": "https://tufuab2023.cumhuriyet.edu.tr/index.php"
     },
     {
       "title": "An investigation on the analysis of multi-frequency multi-GNSS data with GNSS-IR method",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "conference": "Türkiye Ulusal Jeodezi Komisyonu (TUJK) 2022 Yılı Bilimsel Toplantısı",
-      "location": "Kocaeli, Turkey",
-      "date": "2-04 November 2022",
-      "pages": "1-2"
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "event": "Türkiye Ulusal Jeodezi Komisyonu (TUJK) 2022 Yılı Bilimsel Toplantısı, Kocaeli, Turkey, 2 - 04 November 2022",
+      "pages": "1-2",
+      "year": 2022,
+      "type": "Abstract",
+      "url": "https://tujk2022.gtu.edu.tr/sfiles/ozet/K4_TUJK2022.pdf"
     },
     {
       "title": "Investigation of Long-term Snow Depth Retrieval Performance of GNSS-IR Method",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N.", "Erdoğan B."],
-      "conference": "Türkiye Ulusal Jeodezi Komisyonu (TUJK) 2021 Yılı Bilimsel Toplantısı",
-      "location": "Ankara, Turkey",
-      "date": "25-27 November 2021",
-      "pages": "1"
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N.",
+        "Erdoğan B."
+      ],
+      "event": "Türkiye Ulusal Jeodezi Komisyonu (TUJK) 2021 Yılı Bilimsel Toplantısı, Ankara, Turkey, 25 - 27 November 2021",
+      "pages": "1",
+      "year": 2021,
+      "type": "Abstract",
+      "url": "http://tujk2021.hacettepe.edu.tr/sfiles/ozet/TUJK2021_ozet_K8.pdf"
     },
     {
       "title": "Türkiye Kıyılarında Deniz Seviyesi Değişimlerinin GNSS-IR Yöntemi ile Belirlenebilirliğinin Araştırılması: Tekirdağ (TEKR) Sabit GNSS İstasyonu Örneği",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "conference": "18. Türkiye Harita Bilimsel ve Teknik Kurultayı",
-      "location": "Ankara, Turkey",
-      "date": "26-29 May 2021",
-      "pages": "1"
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "event": "18. Türkiye Harita Bilimsel ve Teknik Kurultayı, Ankara, Turkey, 26 - 29 May 2021",
+      "pages": "1",
+      "year": 2021,
+      "type": "Abstract",
+      "url": "https://www.hkmo.org.tr/resimler/ekler/7cb04c48f28b06c_ek.pdf"
     },
     {
       "title": "An experimental study on the effect of antenna orientation on GNSS-IR",
-      "authors": ["Altuntaş C.", "Tunalıoğlu N."],
-      "conference": "Intercontinental Geoinformation Days",
-      "date": "25-26 November 2020",
-      "pages": "244-247"
+      "authors": [
+        "Altuntaş C.",
+        "Tunalıoğlu N."
+      ],
+      "event": "Intercontinental Geoinformation Days, 25 - 26 November 2020",
+      "pages": "244-247",
+      "year": 2020,
+      "type": "Full Paper",
+      "url": "https://publish.mersin.edu.tr/index.php/igd/article/view/416"
     },
     {
       "title": "IVS-CONT17 Süresince VLBI ve GNSS (PPP) Tekniklerinden Elde Edilen Günlük Koordinat ve Baz Uzunluğu Tekrarlanabilirlikleri",
-      "authors": ["Altuntaş C.", "Öcal M. F.", "Teke K."],
-      "conference": "17. Türkiye Harita Bilimsel ve Teknik Kurultayı",
-      "location": "Ankara, Turkey",
-      "date": "25 April 2019",
-      "pages": "1"
+      "authors": [
+        "Altuntaş C.",
+        "Öcal M. F.",
+        "Teke K."
+      ],
+      "event": "17. Türkiye Harita Bilimsel ve Teknik Kurultayı, Ankara, Turkey, 25 April 2019",
+      "pages": "1",
+      "year": 2019,
+      "type": "Abstract",
+      "url": "https://www.hkmo.org.tr/resimler/ekler/a96214a8a1b9eff_ek.pdf"
     },
     {
       "title": "GPS Sinyal Gürültü Oranı (SNR) Kullanılarak Genlik Değişimlerinin İncelenmesi",
-      "authors": ["Doğan A. H.", "Tunalıoğlu N.", "Durdağ U. M.", "Erdoğan B.", "Öcalan T.", "Altuntaş C."],
-      "conference": "17. Türkiye Harita Bilimsel ve Teknik Kurultayı",
-      "location": "Ankara, Turkey",
-      "date": "25 April 2019",
-      "pages": "1"
+      "authors": [
+        "Doğan A. H.",
+        "Tunalıoğlu N.",
+        "Durdağ U. M.",
+        "Erdoğan B.",
+        "Öcalan T.",
+        "Altuntaş C."
+      ],
+      "event": "17. Türkiye Harita Bilimsel ve Teknik Kurultayı, Ankara, Turkey, 25 April 2019",
+      "pages": "1",
+      "year": 2019,
+      "type": "Full Paper",
+      "url": "https://www.hkmo.org.tr/resimler/ekler/84ce6fa21e443ca_ek.pdf"
+    }
+  ],
+  "books": [
+    {
+      "title": "Arap Freud - Çağdaş Müslüman Düşüncede Freud",
+      "authors": [
+        "Altuntaş C."
+      ],
+      "publisher": "Turkuvaz Kitap",
+      "city": "İstanbul",
+      "year": 2026,
+      "url": "https://www.turkuvazkitap.com.tr/"
     }
   ]
 }
