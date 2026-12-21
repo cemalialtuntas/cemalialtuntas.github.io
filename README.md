@@ -2,21 +2,26 @@
 
 Personal academic website of Cemali Altuntas, PhD, served by GitHub Pages from the `main` branch.
 
-The site is plain HTML, CSS and JavaScript with no external requests: no web fonts, no icon CDN, no frameworks.
+The site is plain HTML, CSS and JavaScript with no external requests: no web fonts, no icon CDN, no frameworks. It has three parts: the home page, the videos page and the blog.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page. Edit text here by hand. Blocks between `<!-- build:NAME -->` and `<!-- /build:NAME -->` are generated, so do not edit them. |
+| `index.html` | The home page. Edit text here by hand. Blocks between `<!-- build:NAME -->` and `<!-- /build:NAME -->` are generated, so do not edit them. |
+| `videos/index.html` | The videos page, written by `tools/build.py`. Do not edit. |
+| `posts/` | Blog posts in Markdown. `posts/_template.md` shows the format. |
+| `blog/` | The blog pages and RSS feed, written from `posts/` by `tools/build_blog.py`. Do not edit. |
 | `css/style.css` | All styles. Colours and timing are set as variables at the top. |
-| `js/main.js` | Hero figure rotation, the mobile menu, publication tabs and search, and click-to-play videos. |
+| `js/main.js` | Hero figure rotation, the mobile menu, publication tabs and search, and equations on blog posts. |
 | `data/publications.json` | The publication list. |
-| `data/videos.json` | The GNSS Nerd videos shown under each series. |
-| `tools/build.py` | Writes the figures, icons and publication list into `index.html`. |
+| `data/videos.json` | The GNSS Nerd series (edited by hand) and their episodes (updated by `tools/fetch_youtube.py`). |
+| `tools/build.py` | Writes the figures, icons, menu, publication list and latest episodes into `index.html`, and writes `videos/index.html`. |
+| `tools/build_blog.py` | Writes `blog/` from `posts/`. Needs the packages in `tools/requirements-blog.txt`. |
+| `tools/common.py` | The menu and page frame shared by all pages. The menu entries are in `NAV`. |
 | `tools/fetch_avesis.py` | Rebuilds `data/publications.json` from the YTU Avesis profile. |
 | `tools/fetch_youtube.py` | Updates `data/videos.json` and the thumbnails in `assets/videos/` from the YouTube channel. |
-| `assets/` | Portrait (WebP with a JPEG fallback), favicon and video thumbnails. |
+| `assets/` | Portrait (WebP with a JPEG fallback), favicon, video thumbnails (`videos/`), blog images (`blog/`) and KaTeX for equations (`katex/`, MIT License). |
 
 ## Updating publications
 
@@ -42,7 +47,23 @@ python3 tools/fetch_youtube.py
 python3 tools/build.py
 ```
 
-Only videos whose title ends with `| <series> SxxEyy` are listed, for example `| GNSS-IR S01E04`. A new series needs a name in `SERIES` in `tools/fetch_youtube.py` and a `<!-- build:videos-NAME -->` block in `index.html`. A video is played only after a click, from youtube-nocookie.com; until then the page loads only the local thumbnail.
+Only videos whose title ends with `| <series> SxxEyy` are listed, for example `| GNSS-IR S01E04`. A new series is added to `series` in `data/videos.json` with an id, the name used in the video titles and a one-line description. The home page shows the latest three episodes of each series; the videos page shows all of them. Cards open the episode on YouTube.
+
+## Writing a blog post
+
+1. Copy `posts/_template.md` to `posts/YYYY-MM-DD-short-name.md`, for example `posts/2027-01-15-reflector-height.md`. This can be done on github.com: open `posts/`, then Add file, Create new file.
+2. Fill in `title` and `summary`, remove the `draft: true` line and write the post in Markdown. Equations are written as `$...$` and `$$...$$`. Images go in `assets/blog/`.
+3. Commit to `main`. `.github/workflows/build-blog.yml` writes the pages and the RSS feed and publishes them a minute or two later.
+
+The date and the address (`/blog/short-name/`) come from the file name. To see a post before it is public, build it locally:
+
+```bash
+pip install -r tools/requirements-blog.txt
+```
+
+```bash
+python3 tools/build_blog.py
+```
 
 ## Changing the hero
 

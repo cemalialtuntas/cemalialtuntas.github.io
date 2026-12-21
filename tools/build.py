@@ -3,17 +3,19 @@
 
 index.html is both the source and the output: everything between
 <!-- build:NAME --> and <!-- /build:NAME --> is regenerated, the rest is
-edited by hand. Run after changing data/publications.json or data/videos.json:
+edited by hand. It also writes videos/index.html. Run after changing
+data/publications.json, data/videos.json, the CSS or the JS:
 
     python3 tools/build.py
 """
-import hashlib
 import html
 import json
 import math
 import random
 import re
 from pathlib import Path
+
+import common  # tools/common.py
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
@@ -182,17 +184,67 @@ def publication_tabs(counts):
 
 # ---------------------------------------------------------------- videos
 
+HOME_EPISODES = 3  # latest episodes per series on the home page
+
+
 def video_cards(videos):
-    """Click-to-play cards: only the local thumbnail loads until a card is clicked."""
+    """Cards that open the episode on YouTube."""
     out = []
     for v in videos:
-        title = esc(v["title"])
         out.append(
-            f'<a class="vid" href="https://www.youtube.com/watch?v={esc(v["id"])}" data-video="{esc(v["id"])}" target="_blank" rel="noopener">'
-            f'<span class="vid-frame"><img src="assets/videos/{esc(v["id"])}.jpg" alt="" width="640" height="480" loading="lazy" decoding="async"></span>'
+            f'<a class="vid" href="https://www.youtube.com/watch?v={esc(v["id"])}" target="_blank" rel="noopener">'
+            f'<span class="vid-frame"><img src="/assets/videos/{esc(v["id"])}.jpg" alt="" width="640" height="480" loading="lazy" decoding="async"></span>'
             f'<span class="vid-ep mono">S{v["season"]:02d}E{v["episode"]:02d}</span>'
-            f'<span class="vid-title">{title}</span></a>')
-    return "\n          ".join(out)
+            f'<span class="vid-title">{esc(v["title"])}</span></a>')
+    return "\n".join(out)
+
+
+def episodes(data, series_id):
+    return sorted((v for v in data["videos"] if v["series"] == series_id), key=lambda v: (v["season"], v["episode"]))
+
+
+def outreach_series(data):
+    """Home page: each series with its latest episodes and a link to the videos page."""
+    out = []
+    for s in data["series"]:
+        eps = episodes(data, s["id"])
+        if not eps:
+            continue
+        out.append(f"""<div class="series">
+  <h5 class="mono">{esc(s["name"])}</h5>
+  <p>{esc(s["description"])}</p>
+  <div class="vids">
+{video_cards(eps[-HOME_EPISODES:])}
+  </div>
+  <p class="series-more mono"><a href="/videos/#{esc(s["id"])}">all episodes →</a></p>
+</div>""")
+    return "\n".join(out)
+
+
+def videos_page(data):
+    intro = ('GNSS Nerd is my YouTube channel: short, visual explanations of how GNSS signals work and how they '
+             'are used to measure our planet. The aim is to make hard topics as plain as possible and to show each '
+             f'idea visually. <a class="ext" href="{esc(data["channel"])}" target="_blank" rel="noopener">youtube.com/@gnssnerd ↗</a>')
+    body = [common.page_head("videos", "GNSS Nerd", intro)]
+    n = 0
+    for s in data["series"]:
+        eps = episodes(data, s["id"])
+        if not eps:
+            continue
+        n += 1
+        body.append(f"""    <section class="sec" id="{esc(s["id"])}">
+      <h2 class="sec-label mono"><span>{n:02d}</span> / {esc(s["name"].lower())}</h2>
+      <div class="sec-body">
+        <p class="sec-intro">{esc(s["description"])}</p>
+        <div class="vids vids-lg">
+{video_cards(eps)}
+        </div>
+      </div>
+    </section>""")
+    return common.page(
+        title="GNSS Nerd videos | Cemali Altuntas",
+        description="GNSS Nerd: short, visual explanations of how GNSS signals work and how they are used to measure our planet.",
+        path="/videos/", current="/videos/", body="\n\n".join(body))
 
 
 # ---------------------------------------------------------------- icons
@@ -223,18 +275,19 @@ def main():
     text = replace_block(text, "fig-periodogram", figure_periodogram())
     text = replace_block(text, "pub-tabs", publication_tabs(counts))
     text = replace_block(text, "publications", publication_rows(data))
-    videos = json.loads(VIDEOS.read_text(encoding="utf-8"))["videos"]
-    for series in re.findall(r"<!-- build:videos-([a-z0-9-]+) -->", text):
-        items = sorted((v for v in videos if v["series"] == series), key=lambda v: (v["season"], v["episode"]))
-        text = replace_block(text, f"videos-{series}", video_cards(items))
-    # Cache busting: GitHub Pages caches assets for 10 minutes, so a new
-    # index.html could otherwise run against an old main.js or style.css.
-    for asset in ("css/style.css", "js/main.js"):
-        digest = hashlib.sha1((ROOT / asset).read_bytes()).hexdigest()[:8]
-        text = re.sub(rf'{re.escape(asset)}(\?v=[0-9a-f]+)?"', f'{asset}?v={digest}"', text)
+    videos = json.loads(VIDEOS.read_text(encoding="utf-8"))
+    text = replace_block(text, "nav", "      " + common.nav_links())
+    text = replace_block(text, "outreach-series", outreach_series(videos))
     for key, value in counts.items():
         text = re.sub(rf'(<span data-count="{key}">)\d+(</span>)', rf"\g<1>{value}\2", text)
-    INDEX.write_text(text, encoding="utf-8")
+    INDEX.write_text(common.bust_cache(text), encoding="utf-8")
+
+    out = ROOT / "videos" / "index.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(videos_page(videos), encoding="utf-8")
+    # blog pages are written by tools/build_blog.py; keep their asset links current too
+    for page in (ROOT / "blog").rglob("index.html"):
+        page.write_text(common.bust_cache(page.read_text(encoding="utf-8")), encoding="utf-8")
     print("index.html updated:", ", ".join(f"{v} {k}" for k, v in counts.items()))
 
 

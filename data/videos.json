@@ -1,5 +1,17 @@
 {
   "channel": "https://www.youtube.com/@gnssnerd",
+  "series": [
+    {
+      "id": "how-gnss-works",
+      "name": "How GNSS Works",
+      "description": "Follows a single GPS signal from an atomic clock in orbit to the measurements a receiver records, one step per episode."
+    },
+    {
+      "id": "gnss-ir",
+      "name": "GNSS-IR",
+      "description": "Ground-based GNSS interferometric reflectometry: measuring sea level, snow and soil moisture from GNSS signals reflected off the ground, using the signal-to-noise ratio recorded by a single antenna."
+    }
+  ],
   "last_updated": "2026-12-21",
   "videos": [
     {

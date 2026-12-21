@@ -68,7 +68,8 @@
     toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
 
-    const links = Array.from(menu.querySelectorAll('a'));
+    // only links to sections of this page; '/videos/' and '/blog/' are other pages
+    const links = Array.from(menu.querySelectorAll('a[href^="#"]'));
     const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver((entries) => {
@@ -122,24 +123,16 @@
     search.addEventListener('input', () => { clearTimeout(debounce); debounce = setTimeout(apply, 120); });
   }
 
-  /* ---------- videos: swap the thumbnail for the player on click ---------- */
-  function initVideos() {
-    document.querySelectorAll('.vid[data-video]').forEach((card) => {
-      card.addEventListener('click', (e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
-        e.preventDefault();
-        const player = document.createElement('iframe');
-        player.src = 'https://www.youtube-nocookie.com/embed/' + card.dataset.video + '?autoplay=1&rel=0';
-        player.title = card.querySelector('.vid-title').textContent;
-        player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        player.allowFullscreen = true;
-        card.querySelector('.vid-frame').replaceChildren(player);
-        // the player cannot sit inside a link, so the card becomes a plain block
-        const playing = document.createElement('div');
-        playing.className = 'vid is-playing';
-        playing.append(...card.childNodes);
-        card.replaceWith(playing);
-      });
+  /* ---------- blog: draw equations (KaTeX is loaded only on posts with math) ---------- */
+  function initMath() {
+    const prose = document.querySelector('.prose');
+    if (!prose || typeof window.renderMathInElement !== 'function') return;
+    window.renderMathInElement(prose, {
+      delimiters: [
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      throwOnError: false,
     });
   }
 
@@ -147,7 +140,7 @@
     initCarousel();
     initMenu();
     initPublications();
-    initVideos();
+    initMath();
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
   });

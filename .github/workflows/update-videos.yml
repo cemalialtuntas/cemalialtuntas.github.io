@@ -13,7 +13,7 @@ permissions:
   pages: write
 
 concurrency:
-  group: update-videos
+  group: site-update
   cancel-in-progress: false
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/videos.json assets/videos index.html
+          git add data/videos.json assets/videos index.html videos
           if git diff --cached --quiet; then
             echo "No new videos."
             exit 0
