@@ -302,6 +302,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .prose div.arithmatex { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 .prose .katex { font-size: 1.08em; }
 .prose .footnote { font-size: .88rem; color: var(--muted); }
+.prose a.zoom { display: block; border: 0; cursor: zoom-in; }
+.prose a.zoom img { transition: border-color .2s; }
+.prose a.zoom:hover img { border-color: var(--teal); }
+.lightbox { margin: auto; padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; cursor: zoom-out; }
+.lightbox::backdrop { background: rgba(13, 16, 20, .97); }
+.lightbox img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; object-fit: contain; }
+.lightbox img[src$=".svg"] { width: min(96vw, 1600px); }
+.lightbox-note { margin-top: 10px; text-align: center; font-size: .74rem; color: var(--dim); }
 
 /* ---------- responsive ---------- */
 /* collaborate */
