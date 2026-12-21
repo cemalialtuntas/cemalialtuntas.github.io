@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a reflection measures antenna height | Cemali Altuntas</title>
+  <meta name="description" content="The direct and reflected signals interfere, and the rhythm of that interference in SNR data gives the antenna&#x27;s height above the surface.">
+  <meta name="author" content="Cemali Altuntas">
+  <meta name="theme-color" content="#0d1014">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cemalialtuntas.github.io/blog/reflector-height/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How a reflection measures antenna height | Cemali Altuntas">
+  <meta property="og:description" content="The direct and reflected signals interfere, and the rhythm of that interference in SNR data gives the antenna&#x27;s height above the surface.">
+  <meta property="og:url" content="https://cemalialtuntas.github.io/blog/reflector-height/">
+  <meta property="og:image" content="https://cemalialtuntas.github.io/assets/profile.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css?v=a905cd84">
+  <script src="/js/main.js?v=494098ab" defer></script>
+  <link rel="stylesheet" href="/assets/katex/katex.min.css">
+  <script src="/assets/katex/katex.min.js" defer></script>
+  <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+  <link rel="alternate" type="application/rss+xml" title="Cemali Altuntas: blog" href="/blog/feed.xml">
+</head>
+<body>
+  <header class="top" id="top">
+    <a class="brand" href="/">Cemali Altuntas</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="menu" class="menu" aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/#research">Research</a>
+      <a href="/#collaborate">Collaborate</a>
+      <a href="/#software">Software</a>
+      <a href="/#publications">Publications</a>
+      <a href="/videos/">Videos</a>
+      <a href="/blog/" class="is-current" aria-current="page">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <span class="coords mono" aria-hidden="true">41.025°N 28.890°E</span>
+  </header>
+
+  <main id="main">
+    <article class="sec post">
+      <p class="sec-label mono"><a href="/blog/"><span>~</span> / blog</a></p>
+      <div class="sec-body">
+        <header class="post-head">
+          <p class="post-meta mono"><time datetime="2026-12-21">21 December 2026</time> · 5 min read</p>
+          <h1 class="page-title">How a reflection measures antenna height</h1>
+          <p class="sec-intro">The direct and reflected signals interfere, and the rhythm of that interference in SNR data gives the antenna&#x27;s height above the surface.</p>
+        </header>
+        <div class="prose">
+<p>A geodetic GNSS antenna is designed to ignore reflections. Near the sea it cannot quite manage, and that small failure is useful: the reflected signal leaves a pattern in the signal-to-noise ratio (SNR) data that tells you how far the antenna is above the water. This post shows where the pattern comes from and how one number, the reflector height, is read from it.</p>
+<p>If you prefer the version that moves, <a href="https://www.youtube.com/watch?v=vjytmxJmPNg">GNSS-IR S01E02</a> on GNSS Nerd covers the same idea.</p>
+<h2 id="two-paths-one-antenna">Two paths, one antenna</h2>
+<p>At low elevation angles the antenna receives each signal twice: once directly from the satellite and once after a bounce off the surface below. The reflected copy travels further. For a flat, horizontal surface a distance <span class="arithmatex">\(h\)</span> below the antenna, the extra path is <span class="arithmatex">\(2h \sin e\)</span>, where <span class="arithmatex">\(e\)</span> is the satellite's elevation angle.</p>
+<p>That extra path becomes a phase difference between the two copies:</p>
+<div class="arithmatex">\[
+\delta = \frac{4 \pi h}{\lambda} \sin e
+\]</div>
+<p>Here <span class="arithmatex">\(\lambda\)</span> is the carrier wavelength, about 19 cm for GPS L1. When <span class="arithmatex">\(\delta\)</span> is a whole number of cycles, the two copies add up and SNR rises; half a cycle later they partly cancel and SNR drops.</p>
+<h2 id="the-rhythm-in-the-snr">The rhythm in the SNR</h2>
+<p>As a satellite rises, <span class="arithmatex">\(\sin e\)</span> grows and <span class="arithmatex">\(\delta\)</span> sweeps through cycle after cycle. The receiver records this as a slow oscillation riding on the SNR curve. The direct signal sets the overall shape, so the first step is to remove it: convert SNR to linear units and subtract a low-order polynomial. What is left is the interference pattern (panel a below).</p>
+<p>Written against <span class="arithmatex">\(\sin e\)</span> instead of time, that pattern has a constant frequency:</p>
+<div class="arithmatex">\[
+\delta \mathrm{SNR} = A \cos\left( \frac{4 \pi h}{\lambda} \sin e + \phi \right)
+\]</div>
+<p>The oscillation goes through <span class="arithmatex">\(2h / \lambda\)</span> cycles per unit of <span class="arithmatex">\(\sin e\)</span>. A higher antenna makes a faster rhythm and a lower one a slower rhythm. The amplitude <span class="arithmatex">\(A\)</span> and the phase <span class="arithmatex">\(\phi\)</span> carry information too, about the surface itself, but this post is only after the frequency.</p>
+<h2 id="from-frequency-to-height">From frequency to height</h2>
+<p>Find the frequency <span class="arithmatex">\(f\)</span>, and the height follows:</p>
+<div class="arithmatex">\[
+h = \frac{\lambda f}{2}
+\]</div>
+<p>The samples are not evenly spaced in <span class="arithmatex">\(\sin e\)</span>, so the usual tool is the Lomb–Scargle periodogram, which copes with uneven sampling. In practice the periodogram is evaluated directly over a range of candidate heights, and the highest peak is the answer (panel b).</p>
+<p><img loading="lazy" decoding="async" alt="Panel a: detrended SNR of one satellite arc against sine of elevation, with a fitted sinusoid. Panel b: Lomb–Scargle periodogram against reflector height, with a single peak at 4.37 m." src="/assets/blog/reflector-height-snr.svg" /></p>
+<p><em>Simulated GPS L1 arc from 5° to 25° elevation with noise added. (a) Detrended SNR and the sinusoid for the height found. (b) Periodogram over candidate heights; the peak is at 4.37 m.</em></p>
+<p>For a height of 4.37 m on GPS L1 the frequency is about 46 cycles per unit of <span class="arithmatex">\(\sin e\)</span>. Between 5° and 25° elevation that is roughly 15 full oscillations, which is what panel a shows. The whole retrieval fits in a few lines:</p>
+<pre><code class="language-python">import numpy as np
+from scipy.signal import lombscargle
+
+wavelength = 0.1903  # GPS L1 carrier, metres
+h_true = 4.37        # reflector height, metres
+
+# one satellite arc from 5 to 25 degrees, unevenly spaced in sin(e)
+rng = np.random.default_rng(1)
+x = np.sin(np.radians(np.sort(rng.uniform(5, 25, 400))))
+dsnr = np.cos(4 * np.pi * h_true / wavelength * x + 0.3) + rng.normal(0, 0.3, x.size)
+
+heights = np.linspace(0.5, 10, 2000)          # candidate heights, metres
+omega = 4 * np.pi * heights / wavelength      # angular frequency in sin(e)
+power = lombscargle(x, dsnr - dsnr.mean(), omega)
+print(f&quot;h = {heights[power.argmax()]:.2f} m&quot;)
+</code></pre>
+<p>It prints <code>h = 4.37 m</code>. Real data are less polite than this simulation, which is why the next steps exist.</p>
+<h2 id="from-height-to-sea-level">From height to sea level</h2>
+<p>The reflector height is measured from the antenna down to the water. The antenna's own height is known from geodetic positioning, so sea level is that height minus <span class="arithmatex">\(h\)</span>. One satellite arc gives one value; many arcs a day, from several constellations and frequencies, give a sea level time series. <a href="https://doi.org/10.1016/j.asr.2012.04.017">Larson et al. (2013)</a> showed this with a single geodetic GPS receiver.</p>
+<p>A few things make the real version harder:</p>
+<ul>
+<li><strong>The surface moves during an arc.</strong> With tides, <span class="arithmatex">\(h\)</span> changes while the satellite rises, which shifts the peak. Retrievals over the sea correct for this rate of change.</li>
+<li><strong>Not every direction sees water.</strong> Elevation and azimuth masks keep only the arcs whose reflections come from the sea surface (<a href="https://doi.org/10.1007/s10291-023-01535-0">Altuntas and Tunalıoğlu, 2023</a>).</li>
+<li><strong>Comparison needs a common datum.</strong> GNSS-IR and a tide gauge measure in different vertical references until they are tied together (<a href="https://doi.org/10.1080/01490419.2024.2402008">Altuntas et al., 2025</a>).</li>
+</ul>
+<p>Reviewer 2 will also want error bars. Those come from the spread of many arcs, not from the sharpness of a single peak.</p>
+<h2 id="takeaway">Takeaway</h2>
+<ul>
+<li>A reflection turns SNR into an interference pattern.</li>
+<li>Against <span class="arithmatex">\(\sin e\)</span>, that pattern has a constant frequency of <span class="arithmatex">\(2h / \lambda\)</span>.</li>
+<li>A Lomb–Scargle periodogram finds the frequency, and <span class="arithmatex">\(h = \lambda f / 2\)</span>.</li>
+</ul>
+<p>To try this on real data, <a href="https://github.com/cemalialtuntas/GIRAS-GPS-Solutions">GIRAS</a> runs the whole chain, from SNR files to reflector heights.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Altuntas C., Tunalıoğlu N. (2022). GIRAS: an open-source MATLAB-based software for GNSS-IR analysis. <em>GPS Solutions</em>, 26(1). <a href="https://doi.org/10.1007/s10291-021-01201-3">https://doi.org/10.1007/s10291-021-01201-3</a></li>
+<li>Altuntas C., Tunalıoğlu N. (2023). A systematic approach for identifying optimal azimuth and elevation angle masks in GNSS-IR: validation through a sea level experiment. <em>GPS Solutions</em>, 27. <a href="https://doi.org/10.1007/s10291-023-01535-0">https://doi.org/10.1007/s10291-023-01535-0</a></li>
+<li>Altuntas C., Tunalıoğlu Öcalan N., Öcalan T. (2025). Datum alignment between GNSS-IR sea level estimations and tide gauges in Türkiye: a vertical local tie approach. <em>Marine Geodesy</em>, 48(1), 2–20. <a href="https://doi.org/10.1080/01490419.2024.2402008">https://doi.org/10.1080/01490419.2024.2402008</a></li>
+<li>Larson K. M., Löfgren J. S., Haas R. (2013). Coastal sea level measurements using a single geodetic GPS receiver. <em>Advances in Space Research</em>, 51(8), 1301–1310. <a href="https://doi.org/10.1016/j.asr.2012.04.017">https://doi.org/10.1016/j.asr.2012.04.017</a></li>
+</ul>
+        </div>
+        <p class="post-back mono"><a href="/blog/">← all posts</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot mono">
+    <span>© <span id="year">2026</span> Cemali Altuntas</span>
+    <a href="#top">END OF FILE ↑</a>
+  </footer>
+</body>
+</html>

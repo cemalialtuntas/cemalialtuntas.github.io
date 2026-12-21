@@ -5,5 +5,12 @@
     <link>https://cemalialtuntas.github.io/blog/</link>
     <description>Notes on GNSS, reflectometry and research software by Cemali Altuntas.</description>
     <language>en</language>
+    <item>
+      <title>How a reflection measures antenna height</title>
+      <link>https://cemalialtuntas.github.io/blog/reflector-height/</link>
+      <guid>https://cemalialtuntas.github.io/blog/reflector-height/</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>The direct and reflected signals interfere, and the rhythm of that interference in SNR data gives the antenna&#x27;s height above the surface.</description>
+    </item>
   </channel>
 </rss>
