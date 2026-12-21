@@ -60,7 +60,17 @@ def convert(text):
     })
     body = md.convert(text)
     body = re.sub(r"<img (?![^>]*loading=)", '<img loading="lazy" decoding="async" ', body)
-    return link_images(body)
+    return version_assets(link_images(body))
+
+
+def version_assets(body):
+    """Add a content hash to local image links, so a changed figure is not served from a stale cache."""
+    def repl(m):
+        path = ROOT / m.group(2).lstrip("/")
+        if not path.is_file():
+            return m.group(0)
+        return f'{m.group(1)}{m.group(2)}?v={common.asset_hash(m.group(2).lstrip("/"))}"'
+    return re.sub(r'((?:src|href)=")(/assets/[^"?]+\.(?:svg|png|jpe?g|webp|gif))"', repl, body)
 
 
 def link_images(body):

@@ -2,7 +2,7 @@
 
    Used in posts as <div class="cn0-widget" data-widget="NAME"></div>, where NAME is
    bandwidth, link-budget, estimator or phasor. Animated parts run only while the
-   figure is on screen and stay still when the reader prefers reduced motion. */
+   figure is on screen. */
 (() => {
   'use strict';
 
@@ -11,7 +11,6 @@
     teal: '#7fd1c7', amber: '#e8b04a', coral: '#ff7a6b', blue: '#8fb4ff',
   };
   const NS = 'http://www.w3.org/2000/svg';
-  const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const K_BOLTZMANN_DB = 10 * Math.log10(1.380649e-23);   // dBW/K/Hz, about -228.6
   const WAVELENGTH = 0.1903;                                // GPS L1, m
 
@@ -61,7 +60,6 @@
 
   // Runs `tick` with requestAnimationFrame only while the element is visible.
   function animate(el, tick) {
-    if (REDUCE) return;
     let raf = 0;
     let last = 0;
     const loop = (t) => { tick(last ? (t - last) / 1000 : 0); last = t; raf = requestAnimationFrame(loop); };
@@ -276,8 +274,7 @@
       put('cn0', `${num(cn0)} dB-Hz`);
       drawAxes(cn0);
       samples = []; history = []; block = [];
-      if (REDUCE) step(get('k') * 30);   // a still picture: thirty finished estimates
-      else step(20);
+      step(20);
       draw();
     }
 
@@ -406,7 +403,7 @@
     }
 
     // t runs up through the samples and back down, so the loop has no jump
-    let t = REDUCE ? 120 : 0;
+    let t = 0;
     const index = () => {
       const k = t < ex.length ? Math.floor(t) : 2 * ex.length - 2 - Math.floor(t);
       return Math.max(0, Math.min(ex.length - 1, k));
