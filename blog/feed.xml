@@ -6,6 +6,13 @@
     <description>Notes on GNSS, reflectometry and research software by Cemali Altuntas.</description>
     <language>en</language>
     <item>
+      <title>The SNR in GNSS-IR is really C/N0</title>
+      <link>https://cemalialtuntas.github.io/blog/snr-is-cn0/</link>
+      <guid>https://cemalialtuntas.github.io/blog/snr-is-cn0/</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>What the carrier-to-noise density ratio is, how a receiver estimates it from its correlators, and why GNSS-IR can use it once it is turned into linear units.</description>
+    </item>
+    <item>
       <title>Where does the reflection actually come from?</title>
       <link>https://cemalialtuntas.github.io/blog/fresnel-zones/</link>
       <guid>https://cemalialtuntas.github.io/blog/fresnel-zones/</guid>

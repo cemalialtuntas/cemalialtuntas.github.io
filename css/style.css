@@ -303,7 +303,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .prose th { color: var(--text); font-weight: 600; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.2em 0; }
 .prose .arithmatex { color: var(--text); }
-.prose div.arithmatex { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.prose div.arithmatex { position: relative; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }  /* relative keeps KaTeX's hidden MathML inside the scroll box */
 .prose .katex { font-size: 1.08em; }
 .prose .footnote { font-size: .88rem; color: var(--muted); }
 .prose a.zoom { display: block; border: 0; cursor: zoom-in; }
@@ -329,6 +329,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .fm-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .fm-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
 .fresnel-map noscript, .fresnel-map .fm-fallback { display: block; padding: 16px; color: var(--muted); font-size: .9rem; }
+.cn0-widget { margin: 1.6em 0; border: 1px solid var(--line-2); background: var(--bg-2); }
+.widget-figure { overflow-x: auto; }
+.cn0-widget svg { display: block; width: 100%; height: auto; }
+.widget-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; padding: 12px 14px; font-size: .78rem; color: var(--muted); border-top: 1px solid var(--line-2); }
+.widget-controls label { display: flex; align-items: center; gap: 10px; color: var(--text-2); white-space: nowrap; }
+.widget-controls input[type="range"] { width: 160px; accent-color: var(--teal); }
+.widget-controls output { color: var(--teal); min-width: 5.5em; }
+.widget-controls select { background: var(--bg); color: var(--text); border: 1px solid var(--line-2); font: inherit; padding: 2px 6px; }
+.widget-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.widget-buttons button { border: 1px solid var(--line-2); padding: 3px 10px; color: var(--text-2); font-family: var(--mono); font-size: .74rem; }
+.widget-buttons button:hover { border-color: var(--teal); color: var(--teal); }
+.widget-readout { flex-basis: 100%; color: var(--text-2); }
+.cn0-widget .fm-fallback { display: block; padding: 16px; color: var(--muted); font-size: .9rem; }
 
 /* ---------- responsive ---------- */
 /* collaborate */
@@ -391,6 +404,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .log li, .log-wide li, .now li, .post-list li { grid-template-columns: 1fr; gap: 2px; }
   .collab { padding: 20px; }
   .fm-map { height: 360px; }
+  .widget-controls input[type="range"] { width: 120px; }
+  .widget-controls label { white-space: normal; flex-wrap: wrap; }
+  .cn0-widget svg { min-width: 640px; }  /* keeps the labels readable; the figure scrolls sideways */
   .fm-controls input[type="range"] { width: 140px; }
   .rinex { font-size: .64rem; padding: 10px 6px; line-height: 1.9; }
   .rx-row { grid-template-columns: 1.2fr 1fr .9fr; gap: 6px; }

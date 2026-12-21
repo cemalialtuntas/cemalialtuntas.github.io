@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cemalialtuntas.github.io"
-ASSETS = ("css/style.css", "js/main.js", "js/fresnel-map.js")
+ASSETS = ("css/style.css", "js/main.js", "js/fresnel-map.js", "js/cn0-widgets.js")
 
 # Menu entries: a "#..." target is a section of the home page, a "/..." target is a page.
 NAV = [
