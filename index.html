@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=0a90e884">
+  <link rel="stylesheet" href="css/style.css?v=285b1bdf">
   <script src="js/main.js?v=77c4a45a" defer></script>
 
   <script type="application/ld+json">
@@ -261,7 +261,7 @@
           <li><span class="st st-active mono">active</span><div><h3>Real-time GNSS-IR sea level</h3><p>Low-latency sea level from coastal GNSS stations, so that a geodetic antenna can also work as a tide gauge.</p><p class="now-log mono"><span>now ›</span> Testing how close to real time the retrievals can get before the accuracy starts to complain. Early numbers look promising.</p></div></li>
           <li><span class="st st-active mono">active</span><div><h3>Space-based GNSS-R &amp; HydroGNSS</h3><p>Exploring data from ESA's HydroGNSS mission and spaceborne GNSS reflectometry in general, for land surface variables such as soil moisture and inundation.</p><p class="now-log mono"><span>now ›</span> Developing software to process and analyse the mission's data.</p></div></li>
           <li><span class="st st-active mono">active</span><div><h3>PPP &amp; PPP-AR</h3><p>Precise point positioning with ambiguity resolution, multi-GNSS processing and kinematic applications such as UAVs.</p><p class="now-log mono"><span>now ›</span> Working on faster convergence and reliable fixed solutions in moving, less-than-ideal conditions.</p></div></li>
-          <li><span class="st st-active mono">active</span><div><h3>Software development</h3><p>Open-source tools for GNSS processing and reflectometry, from analysis software to browser tools.</p><p class="now-log mono"><span>now ›</span> A new tool is in the making, meant to take raw observations to results in as few steps as possible. More soon.</p></div></li>
+          <li><span class="st st-active mono">active</span><div><h3>Software development</h3><p>Open-source tools for GNSS positioning, reflectometry and photogrammetry, from analysis software to full processing toolkits.</p><p class="now-log mono"><span>now ›</span> A new tool is in the making, meant to take raw observations to results in as few steps as possible. More soon.</p></div></li>
           <li><span class="st st-explore mono">exploring</span><div><h3>Software-defined GNSS receivers</h3><p>Signal-level processing: working with raw samples instead of receiver outputs, including for reflectometry.</p><p class="now-log mono"><span>now ›</span> Experimenting with raw signal recordings to see what reflections look like before a receiver processes them.</p></div></li>
           <li><span class="st st-next mono">next</span><div><h3>GNSS meteorology</h3><p>Water vapour from GNSS signal delays: precipitable water vapour estimation and prediction and, ideally, weather forecasting from the analysis of real-time data.</p><p class="now-log mono"><span>now ›</span> Reading up on how real-time GNSS processing could feed short-term forecasts.</p></div></li>
           <li><span class="st st-next mono">next</span><div><h3>Physics-informed neural networks</h3><p>PINNs for GNSS-IR and geodetic problems: models that learn from data and still respect the physics.</p><p class="now-log mono"><span>now ›</span> Reading, sketching and running first toy problems. Ideas and collaborators welcome.</p></div></li>
@@ -278,7 +278,7 @@
     <section class="sec" id="software">
       <h2 class="sec-label mono"><span>04</span> / software</h2>
       <div class="sec-body">
-        <div class="grid4">
+        <div class="grid3">
           <article class="cell">
             <span class="n mono">matlab</span>
             <h3>GIRAS</h3>
@@ -292,16 +292,22 @@
             <p class="links mono"><a href="https://cemalialtuntas.github.io/pysgras/" target="_blank" rel="noopener">docs ↗</a><a href="https://github.com/cemalialtuntas/pysgras" target="_blank" rel="noopener">code ↗</a><a href="https://pypi.org/project/pysgras/" target="_blank" rel="noopener">pypi ↗</a></p>
           </article>
           <article class="cell">
+            <span class="n mono">python · gnss</span>
+            <h3>PyGNSSLab</h3>
+            <p>A modular GNSS toolkit in pure Python: data download, format readers and SPP, PPP, PPP-AR and baseline positioning, static or kinematic and multi-GNSS, with network RTK corrections.</p>
+            <p class="links mono"><a href="https://github.com/PyGnssLab/pygnsslab" target="_blank" rel="noopener">code ↗</a><span class="dev">in development</span></p>
+          </article>
+          <article class="cell">
             <span class="n mono">uav · ppp</span>
             <h3>PPPH-UAV</h3>
             <p>Open-source software, developed with colleagues, that processes raw GNSS data recorded on UAVs to generate photogrammetric products.</p>
             <p class="links mono"><a href="https://doi.org/10.1007/s10291-026-02051-7" target="_blank" rel="noopener">paper ↗</a></p>
           </article>
           <article class="cell">
-            <span class="n mono">web</span>
-            <h3>OpenGNSSTools</h3>
-            <p>Browser tools for GNSS work: GNSSCalendar for GNSS time conversions and SatTrackView for real-time GPS, GLONASS, Galileo and BeiDou positions.</p>
-            <p class="links mono"><a href="https://opengnsstools.github.io" target="_blank" rel="noopener">website ↗</a><a href="https://github.com/OpenGNSSTools" target="_blank" rel="noopener">github ↗</a></p>
+            <span class="n mono">photogrammetry</span>
+            <h3>Topolux</h3>
+            <p>Open-source photogrammetry for drone, aerial and close-range imagery. Turns overlapping photos or videos into georeferenced point clouds, DSMs, orthomosaics, textured 3D models and quality reports.</p>
+            <p class="links mono"><a href="https://github.com/Topolux/topolux" target="_blank" rel="noopener">code ↗</a><span class="dev">in development</span></p>
           </article>
         </div>
       </div>

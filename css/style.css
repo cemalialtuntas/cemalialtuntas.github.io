@@ -185,6 +185,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .links { display: flex; gap: 18px; margin-top: auto; padding-top: 16px; font-size: .8rem; }
 .links a { color: var(--teal); }
 .links a:hover { color: var(--text); }
+.links .dev { margin-left: auto; color: var(--amber); }
+.links .dev::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+.grid3 .cell:nth-child(3n) { border-right: 0; margin-right: 0; }
+.grid3 .cell:nth-child(n+4) { border-top: 1px solid var(--line); }
 
 /* ---------- publications ---------- */
 .pub-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
@@ -363,6 +367,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .cols { grid-template-columns: 1fr; }
   .grid3 { grid-template-columns: 1fr; }
   .grid3 .cell { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+  .grid3 .cell:nth-child(n+4) { border-top: 0; }
   .contact { grid-template-columns: 1fr; }
   .menu-toggle { display: block; }
   .menu {
