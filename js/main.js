@@ -122,10 +122,32 @@
     search.addEventListener('input', () => { clearTimeout(debounce); debounce = setTimeout(apply, 120); });
   }
 
+  /* ---------- videos: swap the thumbnail for the player on click ---------- */
+  function initVideos() {
+    document.querySelectorAll('.vid[data-video]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        const player = document.createElement('iframe');
+        player.src = 'https://www.youtube-nocookie.com/embed/' + card.dataset.video + '?autoplay=1&rel=0';
+        player.title = card.querySelector('.vid-title').textContent;
+        player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        player.allowFullscreen = true;
+        card.querySelector('.vid-frame').replaceChildren(player);
+        // the player cannot sit inside a link, so the card becomes a plain block
+        const playing = document.createElement('div');
+        playing.className = 'vid is-playing';
+        playing.append(...card.childNodes);
+        card.replaceWith(playing);
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initCarousel();
     initMenu();
     initPublications();
+    initVideos();
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
   });
