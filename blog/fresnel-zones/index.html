@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where does the reflection actually come from? | Cemali Altuntas</title>
+  <meta name="description" content="Not from a single point but from an elongated patch of ground, the first Fresnel zone, which moves closer and shrinks as the satellite rises.">
+  <meta name="author" content="Cemali Altuntas">
+  <meta name="theme-color" content="#0d1014">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://cemalialtuntas.github.io/blog/fresnel-zones/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Where does the reflection actually come from? | Cemali Altuntas">
+  <meta property="og:description" content="Not from a single point but from an elongated patch of ground, the first Fresnel zone, which moves closer and shrinks as the satellite rises.">
+  <meta property="og:url" content="https://cemalialtuntas.github.io/blog/fresnel-zones/">
+  <meta property="og:image" content="https://cemalialtuntas.github.io/assets/profile.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css?v=0a90e884">
+  <script src="/js/main.js?v=77c4a45a" defer></script>
+  <link rel="stylesheet" href="/assets/katex/katex.min.css">
+  <script src="/assets/katex/katex.min.js" defer></script>
+  <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
+  <link rel="stylesheet" href="/assets/leaflet/leaflet.css">
+  <script src="/assets/leaflet/leaflet.js" defer></script>
+  <script src="/js/fresnel-map.js?v=984a4c30" defer></script>
+  <link rel="alternate" type="application/rss+xml" title="Cemali Altuntas: blog" href="/blog/feed.xml">
+</head>
+<body>
+  <header class="top" id="top">
+    <a class="brand" href="/">Cemali Altuntas</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="menu" class="menu" aria-label="Sections">
+      <a href="/#about">About</a>
+      <a href="/#research">Research</a>
+      <a href="/#collaborate">Collaborate</a>
+      <a href="/#software">Software</a>
+      <a href="/#publications">Publications</a>
+      <a href="/videos/">Videos</a>
+      <a href="/blog/" class="is-current" aria-current="page">Blog</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <span class="coords mono" aria-hidden="true">41.025°N 28.890°E</span>
+  </header>
+
+  <main id="main">
+    <article class="sec post">
+      <p class="sec-label mono"><a href="/blog/"><span>~</span> / blog</a></p>
+      <div class="sec-body">
+        <header class="post-head">
+          <p class="post-meta mono"><time datetime="2026-12-21">21 December 2026</time> · 6 min read</p>
+          <h1 class="page-title">Where does the reflection actually come from?</h1>
+          <p class="sec-intro">Not from a single point but from an elongated patch of ground, the first Fresnel zone, which moves closer and shrinks as the satellite rises.</p>
+        </header>
+        <div class="prose">
+<p>The <a href="/blog/reflector-height/">first post</a> treated the reflection as if it came from one point on the ground. That was a useful simplification, and like most useful simplifications it is wrong in an interesting way. The reflected signal comes from a patch of ground, and where that patch sits decides what GNSS-IR actually measures: water or a car park, fresh snow or a ploughed path.</p>
+<p>This post shows where the patch is, how it moves during a satellite pass, and how it grows with the height of the antenna. At the end there is a map to play with.</p>
+<h2 id="the-specular-point">The specular point</h2>
+<p>For a flat surface, the reflection that reaches the antenna obeys the mirror rule: it leaves the ground at the same angle it arrived. The point where that happens is the specular point. For an antenna at height <span class="arithmatex">\(h\)</span> and a satellite at elevation angle <span class="arithmatex">\(e\)</span>, it lies in the direction of the satellite, at a horizontal distance of</p>
+<div class="arithmatex">\[
+R = \frac{h}{\tan e}
+\]</div>
+<p>from the foot of the antenna. Low satellites reflect far away; high satellites reflect close by.</p>
+<p><a class="zoom" href="/assets/blog/fresnel-zone-geometry.svg"><img loading="lazy" decoding="async" alt="Side view of a GNSS antenna at height h above the ground, a satellite at elevation e, the direct signal, the signal reflected at the specular point, and the first Fresnel zone around that point." src="/assets/blog/fresnel-zone-geometry.svg" /></a></p>
+<p><em>The direct and reflected signals. The reflection is centred on the specular point but comes from the whole first Fresnel zone (not to scale).</em></p>
+<h2 id="a-point-is-not-enough">A point is not enough</h2>
+<p>A signal is a wave, and a wave does not reflect from a single point. Ground near the specular point also sends energy to the antenna, along slightly longer paths. Where the extra path is less than half a wavelength, these contributions arrive roughly in step with the specular one and add up. That region is the first Fresnel zone, and on a flat surface it is an ellipse.</p>
+<p>With <span class="arithmatex">\(d = \lambda / 2\)</span>, the ellipse has a semi-minor axis <span class="arithmatex">\(b\)</span> across the satellite's direction and a semi-major axis <span class="arithmatex">\(a\)</span> along it (<a href="https://doi.org/10.1007/s10291-012-0259-7">Larson and Nievinski, 2013</a>):</p>
+<div class="arithmatex">\[
+b = \sqrt{\frac{2 d h}{\sin e} + \left(\frac{d}{\sin e}\right)^2}, \qquad a = \frac{b}{\sin e}
+\]</div>
+<p>Its centre sits a little beyond the specular point, at <span class="arithmatex">\(R + d \cos e / \sin^2 e\)</span>. The <span class="arithmatex">\(1 / \sin e\)</span> terms are the whole story: at low elevation the zone is long and thin, and it gets rounder as the satellite climbs.</p>
+<p>For the 4.37 m antenna of the first post and GPS L1:</p>
+<table>
+<thead>
+<tr>
+<th>Elevation</th>
+<th>Zone from the antenna (m)</th>
+<th>Length (m)</th>
+<th>Width (m)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5°</td>
+<td>24.8 to 100.0</td>
+<td>75.2</td>
+<td>6.6</td>
+</tr>
+<tr>
+<td>10°</td>
+<td>14.9 to 40.9</td>
+<td>26.0</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>15°</td>
+<td>10.6 to 24.8</td>
+<td>14.1</td>
+<td>3.7</td>
+</tr>
+<tr>
+<td>25°</td>
+<td>6.5 to 13.2</td>
+<td>6.7</td>
+<td>2.8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="watching-a-satellite-rise">Watching a satellite rise</h2>
+<p>During one pass, the satellite climbs from the elevation mask upwards and the zone slides towards the antenna while it shrinks. One arc therefore samples a strip of ground, not a spot.</p>
+<p><a class="zoom" href="/assets/blog/fresnel-zone-rising-satellite.svg"><img loading="lazy" decoding="async" alt="Animation: as a satellite rises from 5 to 25 degrees, the specular point and the first Fresnel zone move towards the antenna and shrink, shown in a side view and a top view." src="/assets/blog/fresnel-zone-rising-satellite.svg" /></a></p>
+<p><em>One satellite rising from 5° to 25° and setting again. Left: side view with the vertical scale stretched four times. Right: the same zone from above, to scale; the dashed outlines mark 5°, 10°, 15°, 20° and 25°.</em></p>
+<p>This is also why the elevation range matters as much as the azimuth. Most of the ground an arc sees lies in its lowest few degrees, because that is where the zone is longest.</p>
+<h2 id="higher-antenna-bigger-footprint">Higher antenna, bigger footprint</h2>
+<p>The distance to the zone grows in proportion to <span class="arithmatex">\(h\)</span>, but its size grows only with about <span class="arithmatex">\(\sqrt{h}\)</span>. Doubling the antenna height pushes the zone twice as far out and makes it about 1.4 times longer. A tall antenna on a cliff sees far out to sea; a short one on a pier sees the water next to the pier.</p>
+<p><a class="zoom" href="/assets/blog/fresnel-zone-extent.svg"><img loading="lazy" decoding="async" alt="Chart of the near and far edge of the first Fresnel zone against satellite elevation, for reflector heights of 2, 5 and 20 metres, on a logarithmic distance axis." src="/assets/blog/fresnel-zone-extent.svg" /></a></p>
+<p><em>Near and far edge of the first Fresnel zone for three reflector heights, GPS L1. Note the logarithmic distance axis.</em></p>
+<h2 id="on-a-map">On a map</h2>
+<p>Here are the zones for an example antenna on the coast, every 20° of azimuth and for five elevation angles. Move the slider to change the reflector height; the map zooms out when you let go.</p>
+<div class="fresnel-map" data-lat="40.9629" data-lon="29.0589" data-h="4.37" data-az-step="20">
+<p class="fm-fallback">This map needs JavaScript. The chart above shows the same zones as numbers.</p>
+</div>
+
+<p><em>Example location, not a real station. First Fresnel zones for GPS L1 on a flat surface; map data © OpenStreetMap contributors.</em></p>
+<p>Two things stand out on the map. Towards the land, the zones fall on buildings and roads, so those azimuths are of no use for sea level. And at 5° the zones reach a long way out, so a pier, a moored boat or a breakwater there will turn up in the data.</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>In practice, the zones decide which arcs to keep:</p>
+<ul>
+<li><strong>Azimuth mask:</strong> keep only the directions whose zones lie on the surface you want to measure.</li>
+<li><strong>Elevation mask:</strong> a low minimum elevation reaches further and gives longer arcs, but also brings in more of whatever lies far away. A high maximum keeps the zone close but shortens the arc.</li>
+<li><strong>Surface:</strong> the zone should be a single kind of surface. Half water and half quay is not a sea level measurement; it is an argument.</li>
+</ul>
+<p><a href="https://doi.org/10.1007/s10291-023-01535-0">Altuntas and Tunalıoğlu (2023)</a> describe a systematic way to choose both masks for a sea level site. The Fresnel zone is also a simplification: rough water and uneven ground spread the reflection further. As a first guide to where an antenna is looking, it works well.</p>
+<h2 id="takeaway">Takeaway</h2>
+<ul>
+<li>The reflection comes from the first Fresnel zone, an ellipse around the specular point at <span class="arithmatex">\(R = h / \tan e\)</span>.</li>
+<li>As a satellite rises, the zone moves towards the antenna and shrinks; low elevations see the most ground.</li>
+<li>The distance scales with <span class="arithmatex">\(h\)</span>, the size with roughly <span class="arithmatex">\(\sqrt{h}\)</span>.</li>
+<li>Masks are chosen so that the zones fall on the surface being measured.</li>
+</ul>
+<p><a href="https://github.com/kristinemlarson/gnssrefl">gnssrefl</a> can draw these zones for a real station, and <a href="https://www.youtube.com/watch?v=AD2mCFUtQ2w">GNSS-IR S01E01</a> shows what a single antenna can measure.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Altuntas C., Tunalıoğlu N. (2023). A systematic approach for identifying optimal azimuth and elevation angle masks in GNSS-IR: validation through a sea level experiment. <em>GPS Solutions</em>, 27. <a href="https://doi.org/10.1007/s10291-023-01535-0">https://doi.org/10.1007/s10291-023-01535-0</a></li>
+<li>Larson K. M., Nievinski F. G. (2013). GPS snow sensing: results from the EarthScope Plate Boundary Observatory. <em>GPS Solutions</em>, 17(1), 41–52. <a href="https://doi.org/10.1007/s10291-012-0259-7">https://doi.org/10.1007/s10291-012-0259-7</a></li>
+</ul>
+        </div>
+        <p class="post-back mono"><a href="/blog/">← all posts</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot mono">
+    <span>© <span id="year">2026</span> Cemali Altuntas</span>
+    <a href="#top">END OF FILE ↑</a>
+  </footer>
+</body>
+</html>
