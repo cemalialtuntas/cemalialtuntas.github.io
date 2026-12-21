@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/katex/katex.min.css">
   <script src="/assets/katex/katex.min.js" defer></script>
   <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
-  <script src="/js/cn0-widgets.js?v=dcd5df32" defer></script>
+  <script src="/js/cn0-widgets.js?v=a266ea37" defer></script>
   <link rel="alternate" type="application/rss+xml" title="Cemali Altuntas: blog" href="/blog/feed.xml">
 </head>
 <body>
@@ -83,11 +83,11 @@ C/N_0 = -130\ \mathrm{dBm} - (-174\ \mathrm{dBm/Hz}) = 44\ \mathrm{dB\text{-}Hz}
 <p>This is the trend under every satellite arc in GNSS-IR: C/N0 rises with elevation, mostly because of the antenna, and GNSS-IR removes it with a low-order polynomial before looking for reflections.</p>
 <h2 id="below-the-noise-then-above-it">Below the noise, then above it</h2>
 <p>If the signal is 18 dB below the noise in the front end, how does the receiver find it at all? The answer is the spreading code. The GPS C/A code spreads the signal over about 2 MHz, so its power density is lower than the noise density. The receiver multiplies the incoming samples by a replica of the code and the carrier and sums the result over a millisecond. For the matching signal this undoes the spreading and gathers its power into a band of about 1 kHz. The noise does not match the code, so it stays spread out.</p>
-<p><a class="zoom" href="/assets/blog/cn0-despreading.svg"><img loading="lazy" decoding="async" alt="Animation: the power density of a GPS L1 C/A signal before correlation, spread over 2 MHz and 15 dB below the noise density, and after 1 ms of correlation, squeezed into 1 kHz and 15 dB above it. The noise density stays the same." src="/assets/blog/cn0-despreading.svg" /></a></p>
+<p><a class="zoom" href="/assets/blog/cn0-despreading.svg?v=4e08994c"><img loading="lazy" decoding="async" alt="Animation: the power density of a GPS L1 C/A signal before correlation, spread over 2 MHz and 15 dB below the noise density, and after 1 ms of correlation, squeezed into 1 kHz and 15 dB above it. The noise density stays the same." src="/assets/blog/cn0-despreading.svg?v=4e08994c" /></a></p>
 <p><em>Before and after correlation, for C/N0 = 45 dB-Hz. The signal's power stays the same; only its density changes. The dashed outline marks the spread signal. Its density peaks 15 dB below the noise density; over the whole 2 MHz, the signal is 18 dB below the noise, as in the first figure.</em></p>
 <h2 id="how-a-receiver-measures-it">How a receiver measures it</h2>
 <p>The receiver never sees <span class="arithmatex">\(C\)</span> and <span class="arithmatex">\(N_0\)</span> separately. Each channel sees the outputs of its prompt correlator, <span class="arithmatex">\(I\)</span> and <span class="arithmatex">\(Q\)</span>, one pair per millisecond. When the carrier is tracked, the signal lies along the <span class="arithmatex">\(I\)</span> axis and flips sign with the 50 bit/s navigation data; the noise scatters both <span class="arithmatex">\(I\)</span> and <span class="arithmatex">\(Q\)</span>.</p>
-<p><a class="zoom" href="/assets/blog/cn0-receiver-chain.svg"><img loading="lazy" decoding="async" alt="Block diagram of a GNSS receiver: antenna, low-noise amplifier, front end and analogue-to-digital converter, then one channel per satellite signal that multiplies by carrier and code replicas and sums for 1 ms, giving I and Q to the tracking loops and to the C/N0 estimator, whose output goes into the RINEX S observable." src="/assets/blog/cn0-receiver-chain.svg" /></a></p>
+<p><a class="zoom" href="/assets/blog/cn0-receiver-chain.svg?v=673076ea"><img loading="lazy" decoding="async" alt="Block diagram of a GNSS receiver: antenna, low-noise amplifier, front end and analogue-to-digital converter, then one channel per satellite signal that multiplies by carrier and code replicas and sums for 1 ms, giving I and Q to the tracking loops and to the C/N0 estimator, whose output goes into the RINEX S observable." src="/assets/blog/cn0-receiver-chain.svg?v=673076ea" /></a></p>
 <p><em>Where N0 and C come from in a receiver (simplified).</em></p>
 <p>A classic estimator, the narrowband-wideband power ratio (NWPR), compares the power of <span class="arithmatex">\(M\)</span> samples summed coherently over one data bit with the sum of their individual powers:</p>
 <div class="arithmatex">\[

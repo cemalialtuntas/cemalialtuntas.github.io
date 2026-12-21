@@ -63,7 +63,7 @@
 R = \frac{h}{\tan e}
 \]</div>
 <p>from the foot of the antenna. Low satellites reflect far away; high satellites reflect close by.</p>
-<p><a class="zoom" href="/assets/blog/fresnel-zone-geometry.svg"><img loading="lazy" decoding="async" alt="Side view of a GNSS antenna at height h above the ground, a satellite at elevation e, the direct signal, the signal reflected at the specular point, and the first Fresnel zone around that point." src="/assets/blog/fresnel-zone-geometry.svg" /></a></p>
+<p><a class="zoom" href="/assets/blog/fresnel-zone-geometry.svg?v=dd59611f"><img loading="lazy" decoding="async" alt="Side view of a GNSS antenna at height h above the ground, a satellite at elevation e, the direct signal, the signal reflected at the specular point, and the first Fresnel zone around that point." src="/assets/blog/fresnel-zone-geometry.svg?v=dd59611f" /></a></p>
 <p><em>The direct and reflected signals. The reflection is centred on the specular point but comes from the whole first Fresnel zone (not to scale).</em></p>
 <h2 id="a-point-is-not-enough">A point is not enough</h2>
 <p>A signal is a wave, and a wave does not reflect from a single point. Ground near the specular point also sends energy to the antenna, along slightly longer paths. Where the extra path is less than half a wavelength, these contributions arrive roughly in step with the specular one and add up. That region is the first Fresnel zone, and on a flat surface it is an ellipse.</p>
@@ -111,12 +111,12 @@ b = \sqrt{\frac{2 d h}{\sin e} + \left(\frac{d}{\sin e}\right)^2}, \qquad a = \f
 </table>
 <h2 id="watching-a-satellite-rise">Watching a satellite rise</h2>
 <p>During one pass, the satellite climbs from the elevation mask upwards and the zone slides towards the antenna while it shrinks. One arc therefore samples a strip of ground, not a spot.</p>
-<p><a class="zoom" href="/assets/blog/fresnel-zone-rising-satellite.svg"><img loading="lazy" decoding="async" alt="Animation: as a satellite rises from 5 to 25 degrees, the specular point and the first Fresnel zone move towards the antenna and shrink, shown in a side view and a top view." src="/assets/blog/fresnel-zone-rising-satellite.svg" /></a></p>
+<p><a class="zoom" href="/assets/blog/fresnel-zone-rising-satellite.svg?v=36f686a4"><img loading="lazy" decoding="async" alt="Animation: as a satellite rises from 5 to 25 degrees, the specular point and the first Fresnel zone move towards the antenna and shrink, shown in a side view and a top view." src="/assets/blog/fresnel-zone-rising-satellite.svg?v=36f686a4" /></a></p>
 <p><em>One satellite rising from 5° to 25° and setting again. Left: side view with the vertical scale stretched four times. Right: the same zone from above, to scale; the dashed outlines mark 5°, 10°, 15°, 20° and 25°.</em></p>
 <p>This is also why the elevation range matters as much as the azimuth. Most of the ground an arc sees lies in its lowest few degrees, because that is where the zone is longest.</p>
 <h2 id="higher-antenna-bigger-footprint">Higher antenna, bigger footprint</h2>
 <p>The distance to the zone grows in proportion to <span class="arithmatex">\(h\)</span>, but its size grows only with about <span class="arithmatex">\(\sqrt{h}\)</span>. Doubling the antenna height pushes the zone twice as far out and makes it about 1.4 times longer. A tall antenna on a cliff sees far out to sea; a short one on a pier sees the water next to the pier.</p>
-<p><a class="zoom" href="/assets/blog/fresnel-zone-extent.svg"><img loading="lazy" decoding="async" alt="Chart of the near and far edge of the first Fresnel zone against satellite elevation, for reflector heights of 2, 5 and 20 metres, on a logarithmic distance axis." src="/assets/blog/fresnel-zone-extent.svg" /></a></p>
+<p><a class="zoom" href="/assets/blog/fresnel-zone-extent.svg?v=49bd6411"><img loading="lazy" decoding="async" alt="Chart of the near and far edge of the first Fresnel zone against satellite elevation, for reflector heights of 2, 5 and 20 metres, on a logarithmic distance axis." src="/assets/blog/fresnel-zone-extent.svg?v=49bd6411" /></a></p>
 <p><em>Near and far edge of the first Fresnel zone for three reflector heights, GPS L1. Note the logarithmic distance axis.</em></p>
 <h2 id="on-a-map">On a map</h2>
 <p>Here are the zones for an example antenna on the coast, every 20° of azimuth and for five elevation angles. Move the slider to change the reflector height; the map zooms out when you let go.</p>

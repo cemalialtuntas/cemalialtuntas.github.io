@@ -74,7 +74,7 @@
 h = \frac{\lambda f}{2}
 \]</div>
 <p>The samples are not evenly spaced in <span class="arithmatex">\(\sin e\)</span>, so the usual tool is the Lomb–Scargle periodogram, which copes with uneven sampling. In practice the periodogram is evaluated directly over a range of candidate heights, and the highest peak is the answer (panel b).</p>
-<p><a class="zoom" href="/assets/blog/reflector-height-snr.svg"><img loading="lazy" decoding="async" alt="Panel a: detrended SNR of one satellite arc against sine of elevation, with a fitted sinusoid. Panel b: Lomb–Scargle periodogram against reflector height, with a single peak at 4.37 m." src="/assets/blog/reflector-height-snr.svg" /></a></p>
+<p><a class="zoom" href="/assets/blog/reflector-height-snr.svg?v=5e53ecc3"><img loading="lazy" decoding="async" alt="Panel a: detrended SNR of one satellite arc against sine of elevation, with a fitted sinusoid. Panel b: Lomb–Scargle periodogram against reflector height, with a single peak at 4.37 m." src="/assets/blog/reflector-height-snr.svg?v=5e53ecc3" /></a></p>
 <p><em>Simulated GPS L1 arc from 5° to 25° elevation with noise added. (a) Detrended SNR and the sinusoid for the height found. (b) Periodogram over candidate heights; the peak is at 4.37 m.</em></p>
 <p>For a height of 4.37 m on GPS L1 the frequency is about 46 cycles per unit of <span class="arithmatex">\(\sin e\)</span>. Between 5° and 25° elevation that is roughly 15 full oscillations, which is what panel a shows. The whole retrieval fits in a few lines:</p>
 <pre><code class="language-python">import numpy as np
