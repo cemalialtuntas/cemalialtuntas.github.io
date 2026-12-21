@@ -1,0 +1,55 @@
+# Turns the Markdown posts in posts/ into the blog pages under blog/.
+# Runs after every push to main that changes a post, and can be started by
+# hand from the Actions tab. Commits only when a page changed.
+name: Build blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "posts/**"
+      - "tools/build_blog.py"
+      - "tools/common.py"
+      - "tools/requirements-blog.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: site-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Markdown
+        run: pip install -r tools/requirements-blog.txt
+
+      - name: Build the blog pages
+        run: python3 tools/build_blog.py
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A blog
+          if git diff --cached --quiet; then
+            echo "Blog pages are up to date."
+            exit 0
+          fi
+          git -c user.name="Cemali Altuntas" \
+              -c user.email="40422243+cemalialtuntas@users.noreply.github.com" \
+              commit -m "Update blog"
+          git push
+          # Pushes made with the workflow token may not start a Pages build, so ask for one.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request failed; the site updates with the next push."

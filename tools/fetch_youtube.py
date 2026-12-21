@@ -4,9 +4,10 @@
     python3 tools/fetch_youtube.py     # updates data/videos.json, saves new thumbnails
     python3 tools/build.py             # puts the videos into index.html
 
-Only videos whose title ends with "| <series> SxxEyy" for a known series are
-kept, so Shorts and other uploads are left out. The channel feed lists only
-the latest uploads; entries already in data/videos.json are kept.
+Only videos whose title ends with "| <series> SxxEyy" for a series listed under
+"series" in data/videos.json are kept, so Shorts and other uploads are left out.
+The series list is edited by hand. The channel feed lists only the latest
+uploads; entries already in data/videos.json are kept.
 Only the Python standard library is used.
 """
 import datetime
@@ -21,12 +22,6 @@ from pathlib import Path
 CHANNEL = "https://www.youtube.com/@gnssnerd"
 CHANNEL_ID = "UCYTvYt91qAgLl4oY3Xdqz_g"
 FEED = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
-
-# Series name in the video title -> the name used in index.html markers (build:videos-NAME).
-SERIES = {
-    "How GNSS Works": "how-gnss-works",
-    "GNSS-IR": "gnss-ir",
-}
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "videos.json"
@@ -56,7 +51,8 @@ def save_thumbnail(video_id):
 
 def main():
     feed = get(FEED).decode("utf-8")
-    previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    previous = json.loads(OUT.read_text(encoding="utf-8"))
+    series = {s["name"]: s["id"] for s in previous["series"]}
     videos = {v["id"]: v for v in previous.get("videos", [])}
 
     for entry in re.findall(r"<entry>(.*?)</entry>", feed, re.S):
@@ -65,10 +61,10 @@ def main():
         m = TITLE.match(full_title)
         if not m:
             continue  # Shorts and uploads outside a series
-        if m["series"] not in SERIES:
+        if m["series"] not in series:
             print(f"  unknown series, skipped: {full_title}", file=sys.stderr)
             continue
-        videos[video_id] = dict(id=video_id, title=m["title"], series=SERIES[m["series"]],
+        videos[video_id] = dict(id=video_id, title=m["title"], series=series[m["series"]],
                                 season=int(m["season"]), episode=int(m["episode"]))
 
     THUMBS.mkdir(parents=True, exist_ok=True)
@@ -76,11 +72,12 @@ def main():
         save_thumbnail(video_id)
 
     listed = sorted(videos.values(), key=lambda v: (v["series"], v["season"], v["episode"]))
-    if previous and listed == previous.get("videos"):
+    if listed == previous.get("videos"):
         print(f"no new videos: {len(listed)} listed")
         return  # leave the file untouched, so a scheduled run makes no commit
     data = {
         "channel": CHANNEL,
+        "series": previous["series"],
         "last_updated": datetime.date.today().isoformat(),
         "videos": listed,
     }
