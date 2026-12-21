@@ -1,0 +1,46 @@
+# Adds new GNSS Nerd episodes to the site. Runs on Mondays and Thursdays at
+# 16:00 UTC, after the videos are published, and can be started by hand from
+# the Actions tab. Commits only when there is a new episode.
+name: Update videos
+
+on:
+  schedule:
+    - cron: "0 16 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-videos
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the video list and thumbnails
+        run: python3 tools/fetch_youtube.py
+
+      - name: Write the videos into index.html
+        run: python3 tools/build.py
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/videos.json assets/videos index.html
+          if git diff --cached --quiet; then
+            echo "No new videos."
+            exit 0
+          fi
+          git -c user.name="Cemali Altuntas" \
+              -c user.email="40422243+cemalialtuntas@users.noreply.github.com" \
+              commit -m "Update videos"
+          git push
+          # Pushes made with the workflow token may not start a Pages build, so ask for one.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request failed; the site updates with the next push."

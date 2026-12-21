@@ -56,8 +56,8 @@ def save_thumbnail(video_id):
 
 def main():
     feed = get(FEED).decode("utf-8")
-    old = json.loads(OUT.read_text(encoding="utf-8")).get("videos", []) if OUT.exists() else []
-    videos = {v["id"]: v for v in old}
+    previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    videos = {v["id"]: v for v in previous.get("videos", [])}
 
     for entry in re.findall(r"<entry>(.*?)</entry>", feed, re.S):
         video_id = re.search(r"<yt:videoId>(.*?)</yt:videoId>", entry).group(1)
@@ -75,13 +75,17 @@ def main():
     for video_id in videos:
         save_thumbnail(video_id)
 
+    listed = sorted(videos.values(), key=lambda v: (v["series"], v["season"], v["episode"]))
+    if previous and listed == previous.get("videos"):
+        print(f"no new videos: {len(listed)} listed")
+        return  # leave the file untouched, so a scheduled run makes no commit
     data = {
         "channel": CHANNEL,
         "last_updated": datetime.date.today().isoformat(),
-        "videos": sorted(videos.values(), key=lambda v: (v["series"], v["season"], v["episode"])),
+        "videos": listed,
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {OUT}: {len(videos)} videos")
+    print(f"wrote {OUT}: {len(listed)} videos")
 
 
 if __name__ == "__main__":

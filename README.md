@@ -32,6 +32,8 @@ Then commit and push. Both scripts need only Python 3 and its standard library. 
 
 ## Updating videos
 
+This runs by itself: `.github/workflows/update-videos.yml` checks the channel on Mondays and Thursdays at 16:00 UTC and commits only when there is a new episode. It can also be started by hand from the Actions tab (Update videos, Run workflow). To run it locally:
+
 ```bash
 python3 tools/fetch_youtube.py
 ```
