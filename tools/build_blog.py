@@ -106,8 +106,19 @@ def nice_date(date):
     return date.strftime("%-d %B %Y")
 
 
+# Interactive blocks a post can contain, and what each needs in the page head.
+# The map is the one part of the site that loads from elsewhere: OpenStreetMap tiles.
+WIDGETS = {
+    'class="fresnel-map"': lambda: (
+        '\n  <link rel="stylesheet" href="/assets/leaflet/leaflet.css">'
+        '\n  <script src="/assets/leaflet/leaflet.js" defer></script>'
+        f'\n  <script src="/js/fresnel-map.js?v={common.asset_hash("js/fresnel-map.js")}" defer></script>'),
+}
+
+
 def post_page(post):
     has_math = 'class="arithmatex"' in post["html"]
+    widgets = "".join(head() for marker, head in WIDGETS.items() if marker in post["html"])
     body = f"""    <article class="sec post">
       <p class="sec-label mono"><a href="/blog/"><span>~</span> / blog</a></p>
       <div class="sec-body">
@@ -125,7 +136,7 @@ def post_page(post):
     return common.page(
         title=f'{post["title"]} | Cemali Altuntas', description=post["summary"],
         path=f'/blog/{post["slug"]}/', current="/blog/", body=body, og_type="article",
-        head_extra=(KATEX_HEAD if has_math else "") + FEED_LINK)
+        head_extra=(KATEX_HEAD if has_math else "") + widgets + FEED_LINK)
 
 
 FEED_LINK = '\n  <link rel="alternate" type="application/rss+xml" title="Cemali Altuntas: blog" href="/blog/feed.xml">'

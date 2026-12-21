@@ -6,6 +6,13 @@
     <description>Notes on GNSS, reflectometry and research software by Cemali Altuntas.</description>
     <language>en</language>
     <item>
+      <title>Where does the reflection actually come from?</title>
+      <link>https://cemalialtuntas.github.io/blog/fresnel-zones/</link>
+      <guid>https://cemalialtuntas.github.io/blog/fresnel-zones/</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Not from a single point but from an elongated patch of ground, the first Fresnel zone, which moves closer and shrinks as the satellite rises.</description>
+    </item>
+    <item>
       <title>How a reflection measures antenna height</title>
       <link>https://cemalialtuntas.github.io/blog/reflector-height/</link>
       <guid>https://cemalialtuntas.github.io/blog/reflector-height/</guid>
