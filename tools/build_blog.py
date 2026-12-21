@@ -16,7 +16,8 @@ A post is posts/YYYY-MM-DD-slug.md and starts with a header:
     ---
 
 The date and the address come from the file name. Add "draft: true" to the
-header to keep a post off the site. Files starting with "_" are ignored.
+header to keep a post off the site, and "order: 2" to put a post above an
+earlier one from the same day. Files starting with "_" are ignored.
 Equations are written as $...$ (inline) and $$...$$ (display) and drawn with
 KaTeX, which is loaded only on posts that contain one.
 """
@@ -98,6 +99,7 @@ def read_post(path):
     return dict(
         slug=m.group(2), date=date, title=meta["title"], summary=meta["summary"],
         draft=meta.get("draft", "").lower() in ("true", "yes"),
+        order=int(meta.get("order") or 0),
         html=convert(text), minutes=max(1, round(len(re.findall(r"\w+", text)) / 200)),
     )
 
@@ -193,7 +195,7 @@ def feed(posts):
 def main(posts_dir=POSTS):
     sources = sorted(p for p in posts_dir.glob("*.md") if not p.name.startswith("_")) if posts_dir.exists() else []
     posts = [p for p in map(read_post, sources) if not p["draft"]]
-    posts.sort(key=lambda p: p["date"], reverse=True)
+    posts.sort(key=lambda p: (p["date"], p["order"]), reverse=True)  # order: later posts of the same day first
     slugs = [p["slug"] for p in posts]
     if len(slugs) != len(set(slugs)):
         raise SystemExit("two posts have the same slug")

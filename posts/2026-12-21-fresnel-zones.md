@@ -1,6 +1,7 @@
 ---
 title: Where does the reflection actually come from?
 summary: Not from a single point but from an elongated patch of ground, the first Fresnel zone, which moves closer and shrinks as the satellite rises.
+order: 2
 ---
 
 The [first post](/blog/reflector-height/) treated the reflection as if it came from one point on the ground. That was a useful simplification, and like most useful simplifications it is wrong in an interesting way. The reflected signal comes from a patch of ground, and where that patch sits decides what GNSS-IR actually measures: water or a car park, fresh snow or a ploughed path.
