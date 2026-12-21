@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/style.css?v=a905cd84">
-  <script src="/js/main.js?v=494098ab" defer></script>
+  <link rel="stylesheet" href="/css/style.css?v=b1b84ac7">
+  <script src="/js/main.js?v=77c4a45a" defer></script>
   <link rel="stylesheet" href="/assets/katex/katex.min.css">
   <script src="/assets/katex/katex.min.js" defer></script>
   <script src="/assets/katex/contrib/auto-render.min.js" defer></script>
@@ -47,7 +47,7 @@
       <p class="sec-label mono"><a href="/blog/"><span>~</span> / blog</a></p>
       <div class="sec-body">
         <header class="post-head">
-          <p class="post-meta mono"><time datetime="2026-12-21">21 December 2026</time> · 5 min read</p>
+          <p class="post-meta mono"><time datetime="2026-12-21">21 December 2026</time> · 6 min read</p>
           <h1 class="page-title">How a reflection measures antenna height</h1>
           <p class="sec-intro">The direct and reflected signals interfere, and the rhythm of that interference in SNR data gives the antenna&#x27;s height above the surface.</p>
         </header>
@@ -74,7 +74,7 @@
 h = \frac{\lambda f}{2}
 \]</div>
 <p>The samples are not evenly spaced in <span class="arithmatex">\(\sin e\)</span>, so the usual tool is the Lomb–Scargle periodogram, which copes with uneven sampling. In practice the periodogram is evaluated directly over a range of candidate heights, and the highest peak is the answer (panel b).</p>
-<p><img loading="lazy" decoding="async" alt="Panel a: detrended SNR of one satellite arc against sine of elevation, with a fitted sinusoid. Panel b: Lomb–Scargle periodogram against reflector height, with a single peak at 4.37 m." src="/assets/blog/reflector-height-snr.svg" /></p>
+<p><a class="zoom" href="/assets/blog/reflector-height-snr.svg"><img loading="lazy" decoding="async" alt="Panel a: detrended SNR of one satellite arc against sine of elevation, with a fitted sinusoid. Panel b: Lomb–Scargle periodogram against reflector height, with a single peak at 4.37 m." src="/assets/blog/reflector-height-snr.svg" /></a></p>
 <p><em>Simulated GPS L1 arc from 5° to 25° elevation with noise added. (a) Detrended SNR and the sinusoid for the height found. (b) Periodogram over candidate heights; the peak is at 4.37 m.</em></p>
 <p>For a height of 4.37 m on GPS L1 the frequency is about 46 cycles per unit of <span class="arithmatex">\(\sin e\)</span>. Between 5° and 25° elevation that is roughly 15 full oscillations, which is what panel a shows. The whole retrieval fits in a few lines:</p>
 <pre><code class="language-python">import numpy as np
@@ -109,7 +109,7 @@ print(f&quot;h = {heights[power.argmax()]:.2f} m&quot;)
 <li>Against <span class="arithmatex">\(\sin e\)</span>, that pattern has a constant frequency of <span class="arithmatex">\(2h / \lambda\)</span>.</li>
 <li>A Lomb–Scargle periodogram finds the frequency, and <span class="arithmatex">\(h = \lambda f / 2\)</span>.</li>
 </ul>
-<p>To try this on real data, <a href="https://github.com/cemalialtuntas/GIRAS-GPS-Solutions">GIRAS</a> runs the whole chain, from SNR files to reflector heights.</p>
+<p>To try this on real data, <a href="https://github.com/cemalialtuntas/GIRAS-GPS-Solutions">GIRAS</a> and <a href="https://github.com/kristinemlarson/gnssrefl">gnssrefl</a> both run the whole chain, from SNR files to reflector heights.</p>
 <h2 id="references">References</h2>
 <ul>
 <li>Altuntas C., Tunalıoğlu N. (2022). GIRAS: an open-source MATLAB-based software for GNSS-IR analysis. <em>GPS Solutions</em>, 26(1). <a href="https://doi.org/10.1007/s10291-021-01201-3">https://doi.org/10.1007/s10291-021-01201-3</a></li>

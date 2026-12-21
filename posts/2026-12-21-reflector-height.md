@@ -85,7 +85,7 @@ Reviewer 2 will also want error bars. Those come from the spread of many arcs, n
 - Against $\sin e$, that pattern has a constant frequency of $2h / \lambda$.
 - A Lomb–Scargle periodogram finds the frequency, and $h = \lambda f / 2$.
 
-To try this on real data, [GIRAS](https://github.com/cemalialtuntas/GIRAS-GPS-Solutions) runs the whole chain, from SNR files to reflector heights.
+To try this on real data, [GIRAS](https://github.com/cemalialtuntas/GIRAS-GPS-Solutions) and [gnssrefl](https://github.com/kristinemlarson/gnssrefl) both run the whole chain, from SNR files to reflector heights.
 
 ## References
 

@@ -136,11 +136,35 @@
     });
   }
 
+  /* ---------- blog: show a post image full size over the page ---------- */
+  function initZoom() {
+    const links = document.querySelectorAll('.prose a.zoom');
+    if (!links.length || typeof HTMLDialogElement !== 'function') return;
+    const box = document.createElement('dialog');
+    box.className = 'lightbox';
+    box.innerHTML = '<img alt=""><p class="lightbox-note mono"></p>';
+    document.body.append(box);
+    const big = box.querySelector('img');
+    const note = box.querySelector('.lightbox-note');
+    box.addEventListener('click', () => box.close());  // any click closes; Esc too
+    box.addEventListener('close', () => { big.removeAttribute('src'); });
+    links.forEach((link) => link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const small = link.querySelector('img');
+      big.src = link.href;
+      big.alt = small ? small.alt : '';
+      note.textContent = 'click or press Esc to close';
+      box.showModal();
+    }));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initCarousel();
     initMenu();
     initPublications();
     initMath();
+    initZoom();
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
   });

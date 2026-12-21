@@ -59,7 +59,22 @@ def convert(text):
     })
     body = md.convert(text)
     body = re.sub(r"<img (?![^>]*loading=)", '<img loading="lazy" decoding="async" ', body)
-    return body
+    return link_images(body)
+
+
+def link_images(body):
+    """Wrap each image in a link to the file, so a click shows it full size
+    (js/main.js opens it over the page; without JavaScript the file opens)."""
+    out, last = [], 0
+    for m in re.finditer(r"<img [^>]*?src=\"([^\"]+)\"[^>]*>", body):
+        before = body[:m.start()]
+        if before.rfind("<a ") > before.rfind("</a>"):
+            continue  # already inside a link
+        out.append(body[last:m.start()])
+        out.append(f'<a class="zoom" href="{m.group(1)}">{m.group(0)}</a>')
+        last = m.end()
+    out.append(body[last:])
+    return "".join(out)
 
 
 def read_post(path):
