@@ -1,7 +1,6 @@
 ---
 title: How a reflection measures antenna height
 summary: The direct and reflected signals interfere, and the rhythm of that interference in SNR data gives the antenna's height above the surface.
-draft: true
 ---
 
 A geodetic GNSS antenna is designed to ignore reflections. Near the sea it cannot quite manage, and that small failure is useful: the reflected signal leaves a pattern in the signal-to-noise ratio (SNR) data that tells you how far the antenna is above the water. This post shows where the pattern comes from and how one number, the reflector height, is read from it.
