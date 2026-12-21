@@ -310,6 +310,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .lightbox img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; object-fit: contain; }
 .lightbox img[src$=".svg"] { width: min(96vw, 1600px); }
 .lightbox-note { margin-top: 10px; text-align: center; font-size: .74rem; color: var(--dim); }
+.fresnel-map { margin: 1.6em 0; border: 1px solid var(--line-2); background: var(--bg-2); }
+.fm-map { height: 460px; background: var(--bg-2); }
+.fm-map img { max-width: none; border: 0; }  /* map tiles are not post images */
+.fm-map .leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
+.fm-map .leaflet-container, .fm-map.leaflet-container { background: var(--bg-2); font-family: var(--sans); }
+.fresnel-map .leaflet-container .leaflet-control-attribution { background: rgba(13, 16, 20, .85); color: var(--muted); }
+.fm-map .leaflet-control-attribution a { color: var(--teal); }
+.fm-map .leaflet-bar a { background: var(--bg-2); color: var(--text); border-color: var(--line-2); }
+.fm-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 12px 14px; font-size: .78rem; color: var(--muted); border-top: 1px solid var(--line-2); }
+.fm-controls label { display: flex; align-items: center; gap: 10px; color: var(--text-2); white-space: nowrap; }
+.fm-controls input[type="range"] { width: 200px; accent-color: var(--teal); }
+.fm-controls output { color: var(--teal); min-width: 4.5em; }
+.fm-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.fm-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
+.fresnel-map noscript, .fresnel-map .fm-fallback { display: block; padding: 16px; color: var(--muted); font-size: .9rem; }
 
 /* ---------- responsive ---------- */
 /* collaborate */
@@ -370,6 +385,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .pub-side { justify-content: flex-start; }
   .log li, .log-wide li, .now li, .post-list li { grid-template-columns: 1fr; gap: 2px; }
   .collab { padding: 20px; }
+  .fm-map { height: 360px; }
+  .fm-controls input[type="range"] { width: 140px; }
   .rinex { font-size: .64rem; padding: 10px 6px; line-height: 1.9; }
   .rx-row { grid-template-columns: 1.2fr 1fr .9fr; gap: 6px; }
   .rx-row span:nth-child(3) { font-size: .58rem; }
