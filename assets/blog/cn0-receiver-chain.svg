@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="15">
+<rect width="1200" height="480" fill="#0d1014"/>
+<path d="M40,156 h40 l-8,-12 h-24 z" fill="#d9dee4"/><line x1="60" y1="156" x2="60" y2="200" stroke="#d9dee4" stroke-width="2"/>
+<text x="60" y="222" fill="#8592a0" text-anchor="middle" font-size="12">antenna</text>
+<line x1="60" y1="200" x2="91.0" y2="200.0" stroke="#8592a0" stroke-width="1.6"/><path d="M100,200 L91.0,195.0 L91.0,205.0 Z" fill="#8592a0"/>
+<rect x="100" y="170" width="100" height="60" rx="4" fill="#121820" stroke="#3a4654"/><text x="150.0" y="194.0" fill="#d9dee4" text-anchor="middle" dominant-baseline="middle">LNA</text><text x="150.0" y="214.0" fill="#5f6f80" text-anchor="middle" dominant-baseline="middle" font-size="11">amplifier</text>
+<line x1="200" y1="200" x2="221.0" y2="200.0" stroke="#8592a0" stroke-width="1.6"/><path d="M230,200 L221.0,195.0 L221.0,205.0 Z" fill="#8592a0"/>
+<rect x="230" y="170" width="190" height="60" rx="4" fill="#121820" stroke="#3a4654"/><text x="325.0" y="194.0" fill="#d9dee4" text-anchor="middle" dominant-baseline="middle">front end</text><text x="325.0" y="214.0" fill="#5f6f80" text-anchor="middle" dominant-baseline="middle" font-size="11">mix down, ~2 MHz filter</text>
+<line x1="420" y1="200" x2="441.0" y2="200.0" stroke="#8592a0" stroke-width="1.6"/><path d="M450,200 L441.0,195.0 L441.0,205.0 Z" fill="#8592a0"/>
+<rect x="450" y="170" width="90" height="60" rx="4" fill="#121820" stroke="#3a4654"/><text x="495.0" y="194.0" fill="#d9dee4" text-anchor="middle" dominant-baseline="middle">ADC</text><text x="495.0" y="214.0" fill="#5f6f80" text-anchor="middle" dominant-baseline="middle" font-size="11">samples</text>
+<line x1="540" y1="200" x2="566.0" y2="200.0" stroke="#8592a0" stroke-width="1.6"/><path d="M575,200 L566.0,195.0 L566.0,205.0 Z" fill="#8592a0"/>
+<rect x="575" y="110" width="345" height="190" rx="6" fill="none" stroke="#7fd1c7" stroke-dasharray="5 5"/>
+<text x="585" y="100" fill="#7fd1c7" font-size="13">one channel per satellite signal</text>
+<rect x="595" y="130" width="150" height="52" rx="4" fill="#121820" stroke="#3a4654"/><text x="670.0" y="150.0" fill="#d9dee4" text-anchor="middle" dominant-baseline="middle">× carrier</text><text x="670.0" y="170.0" fill="#5f6f80" text-anchor="middle" dominant-baseline="middle" font-size="11">replica</text>
+<rect x="595" y="220" width="150" height="52" rx="4" fill="#121820" stroke="#3a4654"/><text x="670.0" y="240.0" fill="#d9dee4" text-anchor="middle" dominant-baseline="middle">× code</text><text x="670.0" y="260.0" fill="#5f6f80" text-anchor="middle" dominant-baseline="middle" font-size="11">early, prompt, late</text>
+<rect x="775" y="165" width="130" height="70" rx="4" fill="#121820" stroke="#3a4654"/><text x="840.0" y="194.0" fill="#d9dee4" text-anchor="middle" dominant-baseline="middle">sum 1 ms</text><text x="840.0" y="214.0" fill="#5f6f80" text-anchor="middle" dominant-baseline="middle" font-size="11">integrate, dump</text>
+<line x1="745" y1="156" x2="768.2" y2="176.1" stroke="#8592a0" stroke-width="1.6"/><path d="M775,182 L771.5,172.3 L764.9,179.9 Z" fill="#8592a0"/>
+<line x1="745" y1="246" x2="768.0" y2="227.6" stroke="#8592a0" stroke-width="1.6"/><path d="M775,222 L764.8,223.7 L771.1,231.5 Z" fill="#8592a0"/>
+<line x1="905" y1="200" x2="991.0" y2="200.0" stroke="#e8b04a" stroke-width="1.6"/><path d="M1000,200 L991.0,195.0 L991.0,205.0 Z" fill="#e8b04a"/>
+<text x="955" y="190" fill="#e8b04a" font-size="13" text-anchor="middle">I, Q</text>
+<rect x="980" y="75" width="200" height="60" rx="4" fill="#121820" stroke="#3a4654"/><text x="1080.0" y="99.0" fill="#d9dee4" text-anchor="middle" dominant-baseline="middle">tracking loops</text><text x="1080.0" y="119.0" fill="#5f6f80" text-anchor="middle" dominant-baseline="middle" font-size="11">code DLL, carrier PLL</text>
+<rect x="980" y="265" width="200" height="60" rx="4" fill="#121820" stroke="#3a4654"/><text x="1080.0" y="289.0" fill="#e8b04a" text-anchor="middle" dominant-baseline="middle">C/N0 estimator</text><text x="1080.0" y="309.0" fill="#5f6f80" text-anchor="middle" dominant-baseline="middle" font-size="11">for example NWPR</text>
+<path d="M1000,200 H1080" stroke="#e8b04a" stroke-width="1.6"/>
+<line x1="1080" y1="200" x2="1080.0" y2="146.0" stroke="#8592a0" stroke-width="1.6"/><path d="M1080,137 L1075.0,146.0 L1085.0,146.0 Z" fill="#8592a0"/>
+<line x1="1080" y1="200" x2="1080.0" y2="254.0" stroke="#e8b04a" stroke-width="1.6"/><path d="M1080,263 L1085.0,254.0 L1075.0,254.0 Z" fill="#e8b04a"/>
+<line x1="980" y1="105" x2="931.0" y2="105.0" stroke="#8592a0" stroke-width="1.6" stroke-dasharray="5 5"/><path d="M922,105 L931.0,110.0 L931.0,100.0 Z" fill="#8592a0"/>
+<text x="951" y="65" fill="#8592a0" font-size="12" text-anchor="middle">steer the</text><text x="951" y="80" fill="#8592a0" font-size="12" text-anchor="middle">replicas</text>
+<line x1="1080" y1="75" x2="1080.0" y2="54.0" stroke="#8592a0" stroke-width="1.6"/><path d="M1080,45 L1075.0,54.0 L1085.0,54.0 Z" fill="#8592a0"/>
+<text x="1080" y="38" fill="#5f6f80" font-size="12" text-anchor="middle">C, L, D observables</text>
+<line x1="1080" y1="325" x2="1080.0" y2="346.0" stroke="#e8b04a" stroke-width="1.6"/><path d="M1080,355 L1085.0,346.0 L1075.0,346.0 Z" fill="#e8b04a"/>
+<rect x="980" y="355" width="200" height="56" rx="4" fill="#1a1710" stroke="#3a4654"/><text x="1080.0" y="377.0" fill="#e8b04a" text-anchor="middle" dominant-baseline="middle">RINEX S1C …</text><text x="1080.0" y="397.0" fill="#5f6f80" text-anchor="middle" dominant-baseline="middle" font-size="11">in dB-Hz</text>
+<path d="M60,445 H540" stroke="#ff7a6b" stroke-width="2"/>
+<path d="M60,439 v12 M540,439 v12" stroke="#ff7a6b" stroke-width="2"/>
+<text x="300" y="431" fill="#ff7a6b" text-anchor="middle">N0 is set here: sky, antenna, LNA, cables</text>
+<path d="M575,445 H960" stroke="#7fd1c7" stroke-width="2"/>
+<path d="M575,439 v12 M960,439 v12" stroke="#7fd1c7" stroke-width="2"/>
+<text x="767" y="431" fill="#7fd1c7" text-anchor="middle">C/N0 is estimated after despreading</text>
+<text x="40" y="40" fill="#5f6f80" font-size="12">simplified; receivers differ in bandwidths, integration times and estimators</text>
+</svg>

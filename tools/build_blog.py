@@ -113,6 +113,8 @@ WIDGETS = {
         '\n  <link rel="stylesheet" href="/assets/leaflet/leaflet.css">'
         '\n  <script src="/assets/leaflet/leaflet.js" defer></script>'
         f'\n  <script src="/js/fresnel-map.js?v={common.asset_hash("js/fresnel-map.js")}" defer></script>'),
+    'class="cn0-widget"': lambda: (
+        f'\n  <script src="/js/cn0-widgets.js?v={common.asset_hash("js/cn0-widgets.js")}" defer></script>'),
 }
 
 

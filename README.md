@@ -22,6 +22,7 @@ The site is plain HTML, CSS and JavaScript with no external requests: no web fon
 | `tools/fetch_avesis.py` | Rebuilds `data/publications.json` from the YTU Avesis profile. |
 | `tools/fetch_youtube.py` | Updates `data/videos.json` and the thumbnails in `assets/videos/` from the YouTube channel. |
 | `js/fresnel-map.js` | The interactive Fresnel zone map for blog posts. Loaded only on posts that contain one. |
+| `js/cn0-widgets.js` | Interactive figures of the C/N0 post (bandwidth, link budget, estimator, phasor). Loaded only on posts that contain one. |
 | `assets/` | Portrait (WebP with a JPEG fallback), favicon, video thumbnails (`videos/`), blog images (`blog/`), KaTeX for equations (`katex/`, MIT License) and Leaflet for maps (`leaflet/`, BSD 2-Clause License). |
 
 ## Updating publications
@@ -56,7 +57,7 @@ Only videos whose title ends with `| <series> SxxEyy` are listed, for example `|
 2. Fill in `title` and `summary`, remove the `draft: true` line and write the post in Markdown. Equations are written as `$...$` and `$$...$$`. Images go in `assets/blog/`.
 3. Commit to `main`. `.github/workflows/build-blog.yml` writes the pages and the RSS feed and publishes them a minute or two later.
 
-Images in a post open full size on click. A Fresnel zone map is placed with a line of HTML in the Markdown, for example `<div class="fresnel-map" data-lat="40.9629" data-lon="29.0589" data-h="4.37"></div>` (optional: `data-az-from`, `data-az-to`, `data-az-step` in degrees).
+Images in a post open full size on click. A Fresnel zone map is placed with a line of HTML in the Markdown, for example `<div class="fresnel-map" data-lat="40.9629" data-lon="29.0589" data-h="4.37"></div>` (optional: `data-az-from`, `data-az-to`, `data-az-step` in degrees). The C/N0 figures are placed the same way, with `<div class="cn0-widget" data-widget="bandwidth"></div>` (or `link-budget`, `estimator`, `phasor`).
 
 The date and the address (`/blog/short-name/`) come from the file name. To see a post before it is public, build it locally:
 
