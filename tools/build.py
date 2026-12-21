@@ -3,7 +3,7 @@
 
 index.html is both the source and the output: everything between
 <!-- build:NAME --> and <!-- /build:NAME --> is regenerated, the rest is
-edited by hand. Run after changing data/publications.json:
+edited by hand. Run after changing data/publications.json or data/videos.json:
 
     python3 tools/build.py
 """
@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 DATA = ROOT / "data" / "publications.json"
+VIDEOS = ROOT / "data" / "videos.json"
 ICONS = Path(__file__).resolve().parent / "icons.json"
 
 OWN_NAME = re.compile(r"^alt[uü]nta[sş]\s+c\.?$", re.IGNORECASE)
@@ -179,6 +180,21 @@ def publication_tabs(counts):
     return "\n          ".join(out)
 
 
+# ---------------------------------------------------------------- videos
+
+def video_cards(videos):
+    """Click-to-play cards: only the local thumbnail loads until a card is clicked."""
+    out = []
+    for v in videos:
+        title = esc(v["title"])
+        out.append(
+            f'<a class="vid" href="https://www.youtube.com/watch?v={esc(v["id"])}" data-video="{esc(v["id"])}" target="_blank" rel="noopener">'
+            f'<span class="vid-frame"><img src="assets/videos/{esc(v["id"])}.jpg" alt="" width="640" height="480" loading="lazy" decoding="async"></span>'
+            f'<span class="vid-ep mono">S{v["season"]:02d}E{v["episode"]:02d}</span>'
+            f'<span class="vid-title">{title}</span></a>')
+    return "\n          ".join(out)
+
+
 # ---------------------------------------------------------------- icons
 
 def icon_sprite():
@@ -207,6 +223,10 @@ def main():
     text = replace_block(text, "fig-periodogram", figure_periodogram())
     text = replace_block(text, "pub-tabs", publication_tabs(counts))
     text = replace_block(text, "publications", publication_rows(data))
+    videos = json.loads(VIDEOS.read_text(encoding="utf-8"))["videos"]
+    for series in re.findall(r"<!-- build:videos-([a-z0-9-]+) -->", text):
+        items = sorted((v for v in videos if v["series"] == series), key=lambda v: (v["season"], v["episode"]))
+        text = replace_block(text, f"videos-{series}", video_cards(items))
     # Cache busting: GitHub Pages caches assets for 10 minutes, so a new
     # index.html could otherwise run against an old main.js or style.css.
     for asset in ("css/style.css", "js/main.js"):

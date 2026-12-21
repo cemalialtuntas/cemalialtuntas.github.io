@@ -236,6 +236,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .foot { display: flex; justify-content: space-between; padding: 22px var(--pad); color: var(--dim); font-size: .74rem; }
 .foot a:hover { color: var(--teal); }
 
+/* outreach: series with click-to-play videos */
+.log h4 .ext { color: var(--text); border-bottom: 1px solid var(--line-2); transition: color .2s, border-color .2s; }
+.log h4 .ext:hover { color: var(--teal); border-color: var(--teal); }
+.series { margin-top: 20px; }
+.series h5 { font-size: .8rem; font-weight: 400; color: var(--amber); margin-bottom: 2px; }
+.vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; margin-top: 12px; }
+.vid { display: flex; flex-direction: column; gap: 4px; }
+.vid-frame { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line-2); transition: border-color .2s; }
+.vid-frame img, .vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid-frame img { object-fit: cover; opacity: .82; transition: opacity .2s; }
+.vid-frame::after { content: ''; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(13, 16, 20, .72) no-repeat center / 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M1 0l9 6-9 6z' fill='%237fd1c7'/%3E%3C/svg%3E"); border: 1px solid var(--teal); transition: transform .2s; }
+.vid:hover .vid-frame, .vid:focus-visible .vid-frame { border-color: var(--teal); }
+.vid:hover .vid-frame img { opacity: 1; }
+.vid:hover .vid-frame::after { transform: scale(1.08); }
+.vid.is-playing .vid-frame::after { display: none; }
+.vid-ep { font-size: .72rem; color: var(--teal); margin-top: 4px; }
+.vid-title { font-size: .9rem; line-height: 1.45; color: var(--text-2); }
+.vid:hover .vid-title { color: var(--text); }
+
 /* ---------- responsive ---------- */
 /* collaborate */
 .sec-intro { color: var(--text-2); font-size: 1.05rem; margin-bottom: 20px; max-width: 62ch; }
